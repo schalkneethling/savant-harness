@@ -1,0 +1,50 @@
+{
+  "model": "subq-savant-1.4",
+  "effort": "max",
+  "samplesPerPass": 1,
+  "createdAt": "2026-11-21T11:10:59.197Z",
+  "bundle": {
+    "files": 743,
+    "estimatedTokens": 1473609,
+    "skipped": 27
+  },
+  "skippedByReason": {
+    "binary": 7,
+    "excluded by pattern": 20
+  },
+  "passes": [
+    {
+      "id": "odd-one-out",
+      "title": "Conventions broken in a few places",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1640558,
+            "completion_tokens": 135797,
+            "total_tokens": 1776355,
+            "cached_tokens": 0,
+            "reasoning_tokens": 132847
+          },
+          "error": null
+        }
+      ],
+      "findings": {
+        "total": 6,
+        "byQuoteCheck": {
+          "verified": 6
+        },
+        "bySamplesAgreeing": {
+          "1": 6
+        },
+        "bySeverity": {
+          "high": 1,
+          "low": 1,
+          "medium": 4
+        }
+      }
+    }
+  ]
+}

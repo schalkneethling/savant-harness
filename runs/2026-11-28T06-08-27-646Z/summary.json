@@ -1,0 +1,62 @@
+{
+  "model": "subq-savant-1.4",
+  "effort": "high",
+  "samplesPerPass": 2,
+  "createdAt": "2026-11-28T06:21:24.489Z",
+  "bundle": {
+    "files": 795,
+    "estimatedTokens": 2130515,
+    "skipped": 27
+  },
+  "skippedByReason": {
+    "binary": 7,
+    "excluded by pattern": 20
+  },
+  "passes": [
+    {
+      "id": "contract-mismatches",
+      "title": "Mismatches across boundaries",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 2362286,
+            "completion_tokens": 122781,
+            "total_tokens": 2485067,
+            "cached_tokens": 0,
+            "reasoning_tokens": 121576
+          },
+          "error": null
+        },
+        {
+          "index": 1,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 2362286,
+            "completion_tokens": 129300,
+            "total_tokens": 2491586,
+            "cached_tokens": 2362240,
+            "reasoning_tokens": 128291
+          },
+          "error": null
+        }
+      ],
+      "findings": {
+        "total": 5,
+        "byQuoteCheck": {
+          "partial": 1,
+          "verified": 4
+        },
+        "bySamplesAgreeing": {
+          "1": 5
+        },
+        "bySeverity": {
+          "low": 2,
+          "medium": 3
+        }
+      }
+    }
+  ]
+}

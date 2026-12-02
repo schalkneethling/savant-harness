@@ -1,0 +1,63 @@
+{
+  "model": "subq-savant-1.4",
+  "effort": "max",
+  "samplesPerPass": 2,
+  "createdAt": "2026-11-28T23:44:11.797Z",
+  "bundle": {
+    "files": 795,
+    "estimatedTokens": 2131733,
+    "skipped": 27
+  },
+  "skippedByReason": {
+    "binary": 7,
+    "excluded by pattern": 20
+  },
+  "passes": [
+    {
+      "id": "broken-windows",
+      "title": "Broken windows",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 2363928,
+            "completion_tokens": 106000,
+            "total_tokens": 2469928,
+            "cached_tokens": 0,
+            "reasoning_tokens": 101095
+          },
+          "error": null
+        },
+        {
+          "index": 1,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 2363928,
+            "completion_tokens": 99988,
+            "total_tokens": 2463916,
+            "cached_tokens": 0,
+            "reasoning_tokens": 96204
+          },
+          "error": null
+        }
+      ],
+      "findings": {
+        "total": 28,
+        "byQuoteCheck": {
+          "verified": 28
+        },
+        "bySamplesAgreeing": {
+          "1": 25,
+          "2": 3
+        },
+        "bySeverity": {
+          "high": 1,
+          "low": 15,
+          "medium": 12
+        }
+      }
+    }
+  ]
+}

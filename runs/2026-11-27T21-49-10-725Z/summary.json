@@ -1,0 +1,105 @@
+{
+  "model": "subq-savant-1.4",
+  "effort": "max",
+  "samplesPerPass": 2,
+  "createdAt": "2026-11-27T22:36:26.948Z",
+  "bundle": {
+    "files": 795,
+    "estimatedTokens": 2130515,
+    "skipped": 27
+  },
+  "skippedByReason": {
+    "binary": 7,
+    "excluded by pattern": 20
+  },
+  "passes": [
+    {
+      "id": "invariants",
+      "title": "Invariants and the writes that break them",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 2362277,
+            "completion_tokens": 63203,
+            "total_tokens": 2425480,
+            "cached_tokens": 0,
+            "reasoning_tokens": 60782
+          },
+          "error": null
+        },
+        {
+          "index": 1,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 2362277,
+            "completion_tokens": 120926,
+            "total_tokens": 2483203,
+            "cached_tokens": 2362240,
+            "reasoning_tokens": 119450
+          },
+          "error": null
+        }
+      ],
+      "findings": {
+        "total": 8,
+        "byQuoteCheck": {
+          "verified": 8
+        },
+        "bySamplesAgreeing": {
+          "1": 8
+        },
+        "bySeverity": {
+          "low": 1,
+          "medium": 7
+        }
+      }
+    },
+    {
+      "id": "contract-mismatches",
+      "title": "Mismatches across boundaries",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 2362286,
+            "completion_tokens": 194243,
+            "total_tokens": 2556529,
+            "cached_tokens": 2362112,
+            "reasoning_tokens": 192652
+          },
+          "error": null
+        },
+        {
+          "index": 1,
+          "finishReason": "length",
+          "usage": {
+            "prompt_tokens": 2362286,
+            "completion_tokens": 400000,
+            "total_tokens": 2762286,
+            "cached_tokens": 2362240,
+            "reasoning_tokens": 400000
+          },
+          "error": "Reasoning used all of max_tokens before the answer began. Raise --max-tokens or lower --effort."
+        }
+      ],
+      "findings": {
+        "total": 4,
+        "byQuoteCheck": {
+          "verified": 4
+        },
+        "bySamplesAgreeing": {
+          "1": 4
+        },
+        "bySeverity": {
+          "low": 1,
+          "medium": 3
+        }
+      }
+    }
+  ]
+}

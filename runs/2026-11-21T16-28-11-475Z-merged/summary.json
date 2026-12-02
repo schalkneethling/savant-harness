@@ -1,0 +1,606 @@
+{
+  "model": "subq-savant-1.4",
+  "effort": "max",
+  "samplesPerPass": 2,
+  "createdAt": "2026-11-21T18:20:53.282Z",
+  "bundle": {
+    "files": 761,
+    "estimatedTokens": 1510765,
+    "skipped": 27
+  },
+  "passes": [
+    {
+      "id": "odd-one-out",
+      "title": "Conventions broken in a few places",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1682959,
+            "completion_tokens": 103418,
+            "total_tokens": 1786377,
+            "cached_tokens": 0,
+            "reasoning_tokens": 101722
+          },
+          "error": null
+        },
+        {
+          "index": 1,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1682959,
+            "completion_tokens": 102170,
+            "total_tokens": 1785129,
+            "cached_tokens": 1682944,
+            "reasoning_tokens": 100059
+          },
+          "error": null
+        }
+      ],
+      "findings": {
+        "total": 8,
+        "byQuoteCheck": {
+          "partial": 1,
+          "verified": 7
+        },
+        "bySamplesAgreeing": {
+          "1": 7,
+          "2": 1
+        },
+        "bySeverity": {
+          "low": 1,
+          "medium": 7
+        }
+      }
+    },
+    {
+      "id": "broken-windows",
+      "title": "Broken windows",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 2363928,
+            "completion_tokens": 106000,
+            "total_tokens": 2469928,
+            "cached_tokens": 0,
+            "reasoning_tokens": 101095
+          },
+          "error": null
+        },
+        {
+          "index": 1,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 2363928,
+            "completion_tokens": 99988,
+            "total_tokens": 2463916,
+            "cached_tokens": 0,
+            "reasoning_tokens": 96204
+          },
+          "error": null
+        }
+      ],
+      "findings": {
+        "total": 28,
+        "byQuoteCheck": {
+          "verified": 28
+        },
+        "bySamplesAgreeing": {
+          "1": 25,
+          "2": 3
+        },
+        "bySeverity": {
+          "high": 1,
+          "low": 15,
+          "medium": 12
+        },
+        "byReviewVerdict": {
+          "confirmed": 15,
+          "partly": 13
+        }
+      }
+    },
+    {
+      "id": "state-machines",
+      "title": "Implicit state machines",
+      "kind": "state-machines",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1682966,
+            "completion_tokens": 55657,
+            "total_tokens": 1738623,
+            "cached_tokens": 1682816,
+            "reasoning_tokens": 48828
+          },
+          "error": null
+        },
+        {
+          "index": 1,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1682966,
+            "completion_tokens": 99498,
+            "total_tokens": 1782464,
+            "cached_tokens": 1682944,
+            "reasoning_tokens": 90836
+          },
+          "error": null
+        }
+      ],
+      "findings": {
+        "total": 12,
+        "byQuoteCheck": {
+          "verified": 12
+        },
+        "bySamplesAgreeing": {
+          "1": 11,
+          "2": 1
+        },
+        "bySeverity": {
+          "high": 3,
+          "low": 1,
+          "medium": 8
+        }
+      },
+      "lifecycles": 8
+    },
+    {
+      "id": "invariants",
+      "title": "Invariants and the writes that break them",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 2362277,
+            "completion_tokens": 63203,
+            "total_tokens": 2425480,
+            "cached_tokens": 0,
+            "reasoning_tokens": 60782
+          },
+          "error": null
+        },
+        {
+          "index": 1,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 2362277,
+            "completion_tokens": 120926,
+            "total_tokens": 2483203,
+            "cached_tokens": 2362240,
+            "reasoning_tokens": 119450
+          },
+          "error": null
+        }
+      ],
+      "findings": {
+        "total": 8,
+        "byQuoteCheck": {
+          "verified": 8
+        },
+        "bySamplesAgreeing": {
+          "1": 8
+        },
+        "bySeverity": {
+          "low": 1,
+          "medium": 7
+        }
+      }
+    },
+    {
+      "id": "untrusted-input",
+      "title": "Untrusted input traced to dangerous operations",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1682982,
+            "completion_tokens": 63340,
+            "total_tokens": 1746322,
+            "cached_tokens": 1682816,
+            "reasoning_tokens": 61580
+          },
+          "error": null
+        },
+        {
+          "index": 1,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1682982,
+            "completion_tokens": 115239,
+            "total_tokens": 1798221,
+            "cached_tokens": 1682944,
+            "reasoning_tokens": 110775
+          },
+          "error": null
+        }
+      ],
+      "findings": {
+        "total": 9,
+        "byQuoteCheck": {
+          "verified": 9
+        },
+        "bySamplesAgreeing": {
+          "1": 8,
+          "2": 1
+        },
+        "bySeverity": {
+          "high": 4,
+          "medium": 5
+        }
+      }
+    },
+    {
+      "id": "contract-mismatches",
+      "title": "Mismatches across boundaries",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 2362286,
+            "completion_tokens": 122781,
+            "total_tokens": 2485067,
+            "cached_tokens": 0,
+            "reasoning_tokens": 121576
+          },
+          "error": null
+        },
+        {
+          "index": 1,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 2362286,
+            "completion_tokens": 129300,
+            "total_tokens": 2491586,
+            "cached_tokens": 2362240,
+            "reasoning_tokens": 128291
+          },
+          "error": null
+        }
+      ],
+      "findings": {
+        "total": 8,
+        "byQuoteCheck": {
+          "partial": 1,
+          "verified": 7
+        },
+        "bySamplesAgreeing": {
+          "1": 8
+        },
+        "bySeverity": {
+          "low": 3,
+          "medium": 5
+        }
+      }
+    },
+    {
+      "id": "duplicated-knowledge",
+      "title": "Duplicated rules that have drifted",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1682915,
+            "completion_tokens": 106614,
+            "total_tokens": 1789529,
+            "cached_tokens": 1682816,
+            "reasoning_tokens": 103799
+          },
+          "error": null
+        },
+        {
+          "index": 1,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1682915,
+            "completion_tokens": 92332,
+            "total_tokens": 1775247,
+            "cached_tokens": 1682816,
+            "reasoning_tokens": 89164
+          },
+          "error": null
+        }
+      ],
+      "findings": {
+        "total": 12,
+        "byQuoteCheck": {
+          "partial": 2,
+          "verified": 10
+        },
+        "bySamplesAgreeing": {
+          "1": 11,
+          "2": 1
+        },
+        "bySeverity": {
+          "low": 3,
+          "medium": 9
+        }
+      }
+    },
+    {
+      "id": "failure-paths",
+      "title": "Failure paths",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1682963,
+            "completion_tokens": 65489,
+            "total_tokens": 1748452,
+            "cached_tokens": 1682816,
+            "reasoning_tokens": 63429
+          },
+          "error": null
+        },
+        {
+          "index": 1,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1682963,
+            "completion_tokens": 46713,
+            "total_tokens": 1729676,
+            "cached_tokens": 1682944,
+            "reasoning_tokens": 44946
+          },
+          "error": null
+        }
+      ],
+      "findings": {
+        "total": 9,
+        "byQuoteCheck": {
+          "verified": 9
+        },
+        "bySamplesAgreeing": {
+          "1": 7,
+          "2": 2
+        },
+        "bySeverity": {
+          "high": 2,
+          "low": 1,
+          "medium": 6
+        }
+      }
+    },
+    {
+      "id": "tests-vs-behavior",
+      "title": "Tests versus behavior",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1682942,
+            "completion_tokens": 89496,
+            "total_tokens": 1772438,
+            "cached_tokens": 1682816,
+            "reasoning_tokens": 88415
+          },
+          "error": null
+        },
+        {
+          "index": 1,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1682942,
+            "completion_tokens": 45546,
+            "total_tokens": 1728488,
+            "cached_tokens": 1682816,
+            "reasoning_tokens": 44648
+          },
+          "error": null
+        }
+      ],
+      "findings": {
+        "total": 5,
+        "byQuoteCheck": {
+          "partial": 1,
+          "verified": 4
+        },
+        "bySamplesAgreeing": {
+          "1": 4,
+          "2": 1
+        },
+        "bySeverity": {
+          "high": 1,
+          "low": 2,
+          "medium": 2
+        }
+      }
+    },
+    {
+      "id": "test-level",
+      "title": "Tests written at the wrong level",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1683005,
+            "completion_tokens": 33081,
+            "total_tokens": 1716086,
+            "cached_tokens": 1682816,
+            "reasoning_tokens": 18875
+          },
+          "error": null
+        },
+        {
+          "index": 1,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1683005,
+            "completion_tokens": 28067,
+            "total_tokens": 1711072,
+            "cached_tokens": 1682944,
+            "reasoning_tokens": 27557
+          },
+          "error": null
+        }
+      ],
+      "findings": {
+        "total": 2,
+        "byQuoteCheck": {
+          "verified": 2
+        },
+        "bySamplesAgreeing": {
+          "1": 2
+        },
+        "bySeverity": {
+          "high": 1,
+          "medium": 1
+        }
+      }
+    },
+    {
+      "id": "mutants",
+      "title": "Predicted surviving mutants",
+      "kind": "mutants",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1683022,
+            "completion_tokens": 115526,
+            "total_tokens": 1798548,
+            "cached_tokens": 1682816,
+            "reasoning_tokens": 111406
+          },
+          "error": null
+        },
+        {
+          "index": 1,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1683022,
+            "completion_tokens": 190647,
+            "total_tokens": 1873669,
+            "cached_tokens": 1682944,
+            "reasoning_tokens": 186806
+          },
+          "error": null
+        }
+      ],
+      "findings": {
+        "total": 0,
+        "byQuoteCheck": {},
+        "bySamplesAgreeing": {},
+        "bySeverity": {}
+      },
+      "mutants": {
+        "total": 35,
+        "bySamplesAgreeing": {
+          "1": 32,
+          "2": 3
+        }
+      }
+    },
+    {
+      "id": "architecture",
+      "title": "Real structure versus intended structure",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1682954,
+            "completion_tokens": 40463,
+            "total_tokens": 1723417,
+            "cached_tokens": 1682816,
+            "reasoning_tokens": 36368
+          },
+          "error": null
+        },
+        {
+          "index": 1,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1682954,
+            "completion_tokens": 50007,
+            "total_tokens": 1732961,
+            "cached_tokens": 1682944,
+            "reasoning_tokens": 43897
+          },
+          "error": null
+        }
+      ],
+      "findings": {
+        "total": 16,
+        "byQuoteCheck": {
+          "verified": 16
+        },
+        "bySamplesAgreeing": {
+          "1": 11,
+          "2": 5
+        },
+        "bySeverity": {
+          "high": 3,
+          "low": 4,
+          "medium": 9
+        }
+      }
+    },
+    {
+      "id": "canary-recall",
+      "title": "Recall of marker files by position",
+      "kind": "canaries",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1682903,
+            "completion_tokens": 456,
+            "total_tokens": 1683359,
+            "cached_tokens": 1682816,
+            "reasoning_tokens": 335
+          },
+          "error": null
+        },
+        {
+          "index": 1,
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 1682903,
+            "completion_tokens": 244,
+            "total_tokens": 1683147,
+            "cached_tokens": 1682816,
+            "reasoning_tokens": 134
+          },
+          "error": null
+        }
+      ],
+      "findings": {
+        "total": 0,
+        "byQuoteCheck": {},
+        "bySamplesAgreeing": {},
+        "bySeverity": {}
+      },
+      "markers": {
+        "total": 5,
+        "bySamplesRecalling": {
+          "2": 5
+        }
+      }
+    }
+  ]
+}
