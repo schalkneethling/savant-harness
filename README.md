@@ -137,7 +137,7 @@ The tests run against a local mock server (`test/mock-server.ts`) that returns
 the documented response shapes. The harness has also sent 33 real requests,
 between 2026-11-21 and 2026-11-28, with prompts of 1.68 to 2.36 million input
 tokens. They showed that streamed responses do carry `usage` and
-`finish_reason`, and that the token estimate ran about 11% low for that
+`finish_reason`, and that the token estimate ran about 10% low for that
 codebase. [`runs/`](runs/README.md) holds the counts and token usage from
 those runs.
 
