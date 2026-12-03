@@ -104,7 +104,9 @@ Three things to know about the agent's numbers:
   that named a path outside the tree returned an answer, if the session had
   any other tool, or if it connected to a Model Context Protocol (MCP) server.
   A call outside the tree that Claude Code refused showed the agent nothing,
-  so the harness counts it and keeps the sample.
+  so the harness counts it and keeps the sample. Claude Code saves a tool
+  answer that is too long to a file of its own, and a read of that file also
+  keeps the sample, because it holds only what a search of the tree returned.
 - **Cost is an estimate at list prices.** A Claude subscription does not bill
   per token, so the harness multiplies the session's token counts by the
   prices in `src/agent-cost.ts`, which records the page and the date they were

@@ -141,6 +141,30 @@ test("a session that read outside its directory, or had an extra tool, fails", a
   });
   assert.equal(readSample(0, `${grep}\n${text}`, TREE, 1).record.error, null);
 
+  // Claude Code's own file for a long answer to an earlier call of this session is allowed.
+  const saved = (callId: string): string => {
+    const read = JSON.stringify({
+      type: "assistant",
+      message: {
+        id: "msg_saved",
+        content: [
+          {
+            type: "tool_use",
+            id: "toolu_saved",
+            name: "Read",
+            input: { file_path: `/home/me/.claude/projects/tree/a-session/tool-results/${callId}.txt` },
+          },
+        ],
+      },
+    });
+    return `${text}\n${read}`;
+  };
+  const own = readSample(0, saved("toolu_01R4J5hjEQQQjPCCM2TocuJq"), TREE, 1);
+  assert.equal(own.record.error, null);
+  assert.equal(own.record.agent?.ownOutputReads, 1);
+  // The same folder, but a file no call of this session produced, is not.
+  assert.match(readSample(0, saved("toolu_other"), TREE, 1).record.error ?? "", /returned an answer/);
+
   const extraTool = readSample(0, text.replace('"Glob", "Grep"', '"Bash", "Glob", "Grep"'), TREE, 1);
   assert.match(extraTool.record.error ?? "", /tools it should not have: Bash/);
 

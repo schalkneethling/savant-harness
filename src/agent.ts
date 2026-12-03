@@ -81,6 +81,8 @@ export interface AgentTranscript {
   mcpServers: string[];
   /** Every path a tool call named, with the id of the call. */
   toolPaths: { callId: string; path: string }[];
+  /** Ids of every tool call the session made. */
+  callIds: string[];
   /** Ids of the tool calls that returned an error and so no content. */
   failedCalls: string[];
   /** The prompt of each request to the model, by how each part is billed. */
@@ -110,6 +112,7 @@ export function readTranscript(output: string): AgentTranscript {
     tools: [],
     mcpServers: [],
     toolPaths: [],
+    callIds: [],
     failedCalls: [],
     requests: [],
     apiRetries: 0,
@@ -162,6 +165,7 @@ export function readTranscript(output: string): AgentTranscript {
         const callId = typeof block.id === "string" ? block.id : "";
         if (seenToolCalls.has(callId)) continue;
         seenToolCalls.add(callId);
+        transcript.callIds.push(callId);
         const tool = typeof block.name === "string" ? block.name : "";
         for (const named of pathsIn(tool, block.input)) transcript.toolPaths.push({ callId, path: named });
       }
@@ -222,7 +226,16 @@ export function readSample(index: number, output: string, treeDir: string, durat
 
   // Claude Code may report the directory through a symlink, such as /tmp on macOS.
   const roots = [path.resolve(treeDir), ...(transcript.cwd ? [path.resolve(transcript.cwd)] : [])];
-  const outside = transcript.toolPaths.filter((named) => !roots.some((root) => isInside(root, named.path)));
+  // Claude Code saves a tool answer that is too long to show in full to a file
+  // of its own, named after the call, and the agent reads it from there. That
+  // file holds only what a search of the tree returned. The folder above it is
+  // not the session id the start-up event reports, so the call id is the tie.
+  const ownOutputs = new Set(transcript.callIds.map((id) => path.join("tool-results", `${id}.txt`)));
+  const isOwnOutput = (named: string): boolean => ownOutputs.has(named.split(path.sep).slice(-2).join(path.sep));
+  const ownOutputReads = transcript.toolPaths.filter((named) => isOwnOutput(named.path)).length;
+  const outside = transcript.toolPaths.filter(
+    (named) => !isOwnOutput(named.path) && !roots.some((root) => isInside(root, named.path)),
+  );
   const failed = new Set(transcript.failedCalls);
   const outsidePaths = outside.filter((named) => !failed.has(named.callId)).map((named) => named.path);
   const refusedOutsidePaths = outside.filter((named) => failed.has(named.callId)).map((named) => named.path);
@@ -247,6 +260,7 @@ export function readSample(index: number, output: string, treeDir: string, durat
     rateLimitWarnings: transcript.rateLimitWarnings,
     outsidePaths,
     refusedOutsidePaths,
+    ownOutputReads,
     permissionDenials: Array.isArray(result.permission_denials) ? result.permission_denials.length : 0,
   };
 

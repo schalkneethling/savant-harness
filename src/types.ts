@@ -88,6 +88,8 @@ export interface AgentSampleStats {
   outsidePaths: string[];
   /** Paths outside the agent's directory whose tool call returned an error, so the agent saw nothing. */
   refusedOutsidePaths: string[];
+  /** Reads of a file Claude Code wrote to hold an earlier tool answer of the same session that was too long to show. */
+  ownOutputReads: number;
   /** Tool calls Claude Code refused. */
   permissionDenials: number;
 }
