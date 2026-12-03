@@ -69,7 +69,7 @@ export function checkQuote(
   return { status, actualLine: nearest };
 }
 
-const found = (check: QuoteCheck): boolean => check.status === "exact" || check.status === "moved";
+export const found = (check: QuoteCheck): boolean => check.status === "exact" || check.status === "moved";
 
 export type FindingStatus =
   /** Every citation was found. */
@@ -159,7 +159,7 @@ function primaryLocation(finding: CheckedFinding): Location | null {
 }
 
 /** Lines this close are treated as the same place when merging samples. */
-const MERGE_TOLERANCE = 3;
+export const MERGE_TOLERANCE = 3;
 
 const samePlace = (a: Location | null, b: Location | null): boolean =>
   a !== null &&

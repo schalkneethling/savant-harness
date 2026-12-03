@@ -1,7 +1,6 @@
 /** Renders a run as a Markdown report. */
-import { costUsd } from "./client.ts";
 import type { MutantOutcome } from "./mutants.ts";
-import type { PassResult, RunResult } from "./run.ts";
+import { sampleCostUsd, type PassResult, type RunResult } from "./run.ts";
 import type { CheckedEvidence, CheckedFinding, CheckedMutant, FindingReview, QuoteCheck } from "./verify.ts";
 
 const number = (value: number): string => value.toLocaleString("en-US");
@@ -59,7 +58,7 @@ function passUsage(result: PassResult): { tokens: string; cost: string; cached: 
   const completion = usages.reduce((sum, u) => sum + u.completion_tokens, 0);
   return {
     tokens: `${number(prompt)} in, ${number(completion)} out`,
-    cost: dollars(usages.reduce((sum, u) => sum + costUsd(u), 0)),
+    cost: dollars(result.samples.reduce((sum, s) => sum + (sampleCostUsd(s) ?? 0), 0)),
     cached: prompt === 0 ? "0%" : `${Math.round((cached / prompt) * 100)}%`,
   };
 }

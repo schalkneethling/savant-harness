@@ -29,73 +29,99 @@ const string = (description: string): JsonSchema => ({ type: "string", descripti
 const integer = (description: string): JsonSchema => ({ type: "integer", description });
 const array = (items: JsonSchema): JsonSchema => ({ type: "array", items });
 
-const FILE = string("File path exactly as written in the FILE header.");
-const LINE = integer("Line number taken from the prefix before the | character.");
 const QUOTE = string(
   "Verbatim text of the cited line, or of up to three consecutive lines, without the line-number prefix.",
 );
 const SEVERITY: JsonSchema = { type: "string", enum: ["high", "medium", "low"] };
 
-const evidence = object({
-  file: FILE,
-  line: LINE,
-  quote: QUOTE,
-  role: string('What this location shows, for example "the convention" or "the violation".'),
-});
+/** How a citation's file and line are described, which depends on where the model reads the code. */
+interface CitationWording {
+  file: string;
+  line: string;
+}
 
-const finding = object({
-  title: string("One sentence that states the defect."),
-  category: string("Short kebab-case label for the kind of finding."),
-  severity: SEVERITY,
-  explanation: string("Why this is a problem and how the cited locations relate."),
-  evidence: array(evidence),
-  suggested_fix: string("The smallest change that would resolve it."),
-});
+/** For a model that reads the packed bundle. */
+const BUNDLE_WORDING: CitationWording = {
+  file: "File path exactly as written in the FILE header.",
+  line: "Line number taken from the prefix before the | character.",
+};
 
-const transition = object({
-  from: string("State before the transition."),
-  to: string("State after the transition."),
-  trigger: string("What causes the transition."),
-  file: FILE,
-  line: LINE,
-  quote: QUOTE,
-});
+/** For an agent that reads the same files from disk. */
+const FILES_WORDING: CitationWording = {
+  file: "File path relative to the working directory.",
+  line: "Line number in that file, as the Read tool shows it.",
+};
 
-const mutant = object({
-  file: FILE,
-  line: LINE,
-  original: string("Exact current source text to replace, copied verbatim without the line-number prefix."),
-  mutant: string("Replacement text for `original`."),
-  why_survives: string("Why no existing test fails after the change."),
-  nearest_test_file: string("Path of the closest existing test, or an empty string when there is none."),
-  nearest_test_line: integer("Line of the closest existing test, or 0 when there is none."),
-  missing_assertion: string("The assertion that would catch this change."),
-  severity: SEVERITY,
-});
+function buildSchemas(wording: CitationWording) {
+  const FILE = string(wording.file);
+  const LINE = integer(wording.line);
 
-export const SCHEMAS = {
-  findings: { name: "findings", schema: object({ findings: array(finding) }) },
-  "state-machines": {
-    name: "state_machines",
-    schema: object({
-      machines: array(
-        object({
-          entity: string("The thing whose lifecycle this describes."),
-          states: array({ type: "string" }),
-          transitions: array(transition),
-        }),
-      ),
-      findings: array(finding),
-    }),
-  },
-  mutants: { name: "mutants", schema: object({ mutants: array(mutant) }) },
-  canaries: {
-    name: "canaries",
-    schema: object({
-      canaries: array(object({ name: string("Marker name."), value: string("Marker value.") })),
-    }),
-  },
-} as const;
+  const evidence = object({
+    file: FILE,
+    line: LINE,
+    quote: QUOTE,
+    role: string('What this location shows, for example "the convention" or "the violation".'),
+  });
+
+  const finding = object({
+    title: string("One sentence that states the defect."),
+    category: string("Short kebab-case label for the kind of finding."),
+    severity: SEVERITY,
+    explanation: string("Why this is a problem and how the cited locations relate."),
+    evidence: array(evidence),
+    suggested_fix: string("The smallest change that would resolve it."),
+  });
+
+  const transition = object({
+    from: string("State before the transition."),
+    to: string("State after the transition."),
+    trigger: string("What causes the transition."),
+    file: FILE,
+    line: LINE,
+    quote: QUOTE,
+  });
+
+  const mutant = object({
+    file: FILE,
+    line: LINE,
+    original: string("Exact current source text to replace, copied verbatim without the line-number prefix."),
+    mutant: string("Replacement text for `original`."),
+    why_survives: string("Why no existing test fails after the change."),
+    nearest_test_file: string("Path of the closest existing test, or an empty string when there is none."),
+    nearest_test_line: integer("Line of the closest existing test, or 0 when there is none."),
+    missing_assertion: string("The assertion that would catch this change."),
+    severity: SEVERITY,
+  });
+
+  return {
+    findings: { name: "findings", schema: object({ findings: array(finding) }) },
+    "state-machines": {
+      name: "state_machines",
+      schema: object({
+        machines: array(
+          object({
+            entity: string("The thing whose lifecycle this describes."),
+            states: array({ type: "string" }),
+            transitions: array(transition),
+          }),
+        ),
+        findings: array(finding),
+      }),
+    },
+    mutants: { name: "mutants", schema: object({ mutants: array(mutant) }) },
+    canaries: {
+      name: "canaries",
+      schema: object({
+        canaries: array(object({ name: string("Marker name."), value: string("Marker value.") })),
+      }),
+    },
+  };
+}
+
+/** Schemas for a model that reads the bundle. */
+export const SCHEMAS = buildSchemas(BUNDLE_WORDING);
+/** The same schemas for an agent that reads files from disk. Only the file and line descriptions differ. */
+export const AGENT_SCHEMAS = buildSchemas(FILES_WORDING);
 
 export type PassKind = keyof typeof SCHEMAS;
 

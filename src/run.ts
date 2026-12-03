@@ -3,16 +3,11 @@
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import {
-  complete,
-  type ClientOptions,
-  type CompletionResult,
-  type ReasoningEffort,
-} from "./client.ts";
-import { fileIndex, type Bundle } from "./pack.ts";
+import { complete, costUsd, type ClientOptions, type CompletionResult } from "./client.ts";
+import { fileIndex, type Bundle, type GitState, type PackOptions } from "./pack.ts";
 import { buildRequest, type Pass, type RequestSettings } from "./passes.ts";
 import { parseAnswer, type ParsedAnswer, type PassKind } from "./schemas.ts";
-import type { Usage } from "./types.ts";
+import type { AgentSampleStats, Usage } from "./types.ts";
 import {
   checkFinding,
   checkTransition,
@@ -29,7 +24,17 @@ export interface SampleRecord {
   error: string | null;
   finishReason: string | null;
   usage: Usage | null;
+  /** Wall-clock time from sending the request to reading its answer, retries included. Absent in runs made before it was recorded. */
+  durationMs?: number;
+  /** Set by a runner that prices its own tokens. When absent, the cost is worked out from `usage` at SubQ's rates. */
+  costUsd?: number;
+  /** Set only for a sample an agent produced. */
+  agent?: AgentSampleStats;
 }
+
+/** What one sample cost, or `null` when its token counts are unknown. */
+export const sampleCostUsd = (sample: SampleRecord): number | null =>
+  sample.costUsd ?? (sample.usage ? costUsd(sample.usage) : null);
 
 export interface CheckedMachine {
   entity: string;
@@ -59,9 +64,12 @@ export interface PassResult {
 }
 
 export interface RunResult {
+  /** Which approach produced the run. Absent in runs made before the agent baseline existed, which are all "savant". */
+  source?: "savant" | "agent";
   root: string;
   model: string;
-  effort: ReasoningEffort;
+  /** The effort setting as the model's own interface names it. */
+  effort: string;
   samplesPerPass: number;
   createdAt: string;
   bundle: { files: number; estimatedTokens: number; skipped: number };
@@ -72,6 +80,10 @@ export interface RunResult {
 export interface Manifest {
   root: string;
   files: string[];
+  /** The commit the files were read at. `null` when the root is not in a git repository. Absent in older runs. */
+  git?: GitState | null;
+  /** The options the bundle was packed with, so a later run can pack the same files. Absent in older runs. */
+  packOptions?: PackOptions;
 }
 
 export interface RunOptions {
@@ -93,7 +105,8 @@ function unusableReason(result: CompletionResult): string | null {
     : "The response had no content.";
 }
 
-function combine(bundle: Bundle, target: Pass, answers: ParsedAnswer[], samples: SampleRecord[]): PassResult {
+/** Checks the answers of one pass against the bundle's files and merges its samples. */
+export function combine(bundle: Bundle, target: Pass, answers: ParsedAnswer[], samples: SampleRecord[]): PassResult {
   const files = fileIndex(bundle);
   // Machines from different samples are not merged, because matching states by
   // name across samples is unreliable. The first sample's machines are kept.
@@ -137,6 +150,7 @@ export async function runPasses(bundle: Bundle, options: RunOptions): Promise<Ru
     for (let index = 0; index < options.samples; index++) {
       options.log(`${target.id}: sample ${index + 1} of ${options.samples}`);
       const record: SampleRecord = { index, error: null, finishReason: null, usage: null };
+      const started = performance.now();
       try {
         const result = await complete(request, options.client);
         record.finishReason = result.finishReason;
@@ -159,6 +173,7 @@ export async function runPasses(bundle: Bundle, options: RunOptions): Promise<Ru
       } catch (error) {
         record.error = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
       }
+      record.durationMs = Math.round(performance.now() - started);
       if (record.error !== null) options.log(`${target.id}: sample ${index + 1} failed. ${record.error}`);
       samples.push(record);
     }
@@ -166,6 +181,7 @@ export async function runPasses(bundle: Bundle, options: RunOptions): Promise<Ru
   }
 
   return {
+    source: "savant",
     root: bundle.root,
     model: options.settings.model,
     effort: options.settings.effort,
