@@ -107,9 +107,39 @@ test("a recorded session becomes a sample with usage, cost, and no error", async
 test("a session that read outside its directory, or had an extra tool, fails", async () => {
   const text = await session();
   const outside = readSample(0, text.replaceAll(`${TREE}/src/math.js`, "/etc/hosts"), TREE, 1);
-  assert.match(outside.record.error ?? "", /1 tool calls named a path outside/);
+  assert.match(outside.record.error ?? "", /1 tool calls outside the agent's directory returned an answer/);
   assert.equal(outside.answer, null);
   assert.deepEqual(outside.record.agent?.outsidePaths, ["/etc/hosts"]);
+
+  // The same call, refused: the shape is copied from a real session run with --restricted.
+  const refusal = JSON.stringify({
+    type: "user",
+    message: {
+      role: "user",
+      content: [
+        {
+          type: "tool_result",
+          content: "/etc/hosts is outside /work/tree. --restricted confines the file tools to the working directory.",
+          is_error: true,
+          tool_use_id: "toolu_01R4J5hjEQQQjPCCM2TocuJq",
+        },
+      ],
+    },
+  });
+  const refused = readSample(0, `${text.replaceAll(`${TREE}/src/math.js`, "/etc/hosts")}\n${refusal}`, TREE, 1);
+  assert.equal(refused.record.error, null);
+  assert.deepEqual(refused.record.agent?.outsidePaths, []);
+  assert.deepEqual(refused.record.agent?.refusedOutsidePaths, ["/etc/hosts"]);
+
+  // A Grep pattern is a regular expression, so a leading slash does not make it a path.
+  const grep = JSON.stringify({
+    type: "assistant",
+    message: {
+      id: "msg_grep",
+      content: [{ type: "tool_use", id: "toolu_grep", name: "Grep", input: { pattern: "/\\^rg/", path: "src" } }],
+    },
+  });
+  assert.equal(readSample(0, `${grep}\n${text}`, TREE, 1).record.error, null);
 
   const extraTool = readSample(0, text.replace('"Glob", "Grep"', '"Bash", "Glob", "Grep"'), TREE, 1);
   assert.match(extraTool.record.error ?? "", /tools it should not have: Bash/);
@@ -117,13 +147,22 @@ test("a session that read outside its directory, or had an extra tool, fails", a
   assert.match(readSample(0, "not json\n", TREE, 1).record.error ?? "", /without a result/);
 });
 
-test("cost uses the long-prompt rates for the share of requests over the size", () => {
-  const usage = { inputTokens: 1_000_000, cacheWrite5mTokens: 0, cacheWrite1hTokens: 0, cacheReadTokens: 0, outputTokens: 1_000_000 };
-  assert.equal(agentCostUsd("claude-sonnet-5-5", usage, 1), 12);
-  assert.equal(agentCostUsd("claude-haiku-5-5", usage, 0), 0.6);
-  assert.equal(agentCostUsd("claude-haiku-5-5", usage, 1), 3);
-  assert.equal(agentCostUsd("claude-haiku-5-5", usage, 0.5), 1.8);
-  assert.equal(agentCostUsd("unknown-model", usage, 0), null);
+test("cost prices each request's prompt at its own size and splits output by share", () => {
+  const request = (inputTokens: number) => ({ inputTokens, cacheWrite5mTokens: 0, cacheWrite1hTokens: 0, cacheReadTokens: 0 });
+  const close = (actual: number | null, expected: number) => assert.ok(actual !== null && Math.abs(actual - expected) < 1e-9);
+  // Sonnet has one price whatever the prompt size: $2 input and $10 output.
+  close(agentCostUsd("claude-sonnet-5-5", [request(1_000_000)], 1_000_000), 12);
+  // Ten Haiku requests of 100,000 tokens are not over the size: $0.10 and $0.50.
+  close(agentCostUsd("claude-haiku-5-5", Array.from({ length: 10 }, () => request(100_000)), 1_000_000), 0.6);
+  // One request over the size pays five times as much for every token.
+  close(agentCostUsd("claude-haiku-5-5", [request(1_000_000)], 1_000_000), 3);
+  // A short request of 50,000 and a long one of 150,000: input is 0.005 + 0.075,
+  // and three quarters of the output is priced at the long rate, 2.00 per million.
+  close(agentCostUsd("claude-haiku-5-5", [request(50_000), request(150_000)], 1_000_000), 0.08 + 2);
+  // Cache writes and reads are priced by the size of their own request.
+  const cached = { inputTokens: 0, cacheWrite5mTokens: 0, cacheWrite1hTokens: 100_000, cacheReadTokens: 100_000 };
+  close(agentCostUsd("claude-haiku-5-5", [cached], 0), 0.1 + 0.005);
+  assert.equal(agentCostUsd("unknown-model", [request(1)], 0), null);
 });
 
 test("unpacking a bundle and packing the result gives the same bundle", async () => {

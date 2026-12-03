@@ -4,8 +4,6 @@
  * The agent runs on a subscription that does not bill per token, so this is
  * what an API customer would pay for the same tokens, not what was paid.
  */
-import type { AgentUsage } from "./types.ts";
-
 /** US dollars per one million tokens. */
 export interface Rates {
   input: number;
@@ -34,29 +32,49 @@ export const PRICES: Record<string, ModelPrice> = {
   },
 };
 
-const at = (usage: AgentUsage, rates: Rates): number =>
-  (usage.inputTokens * rates.input +
-    usage.cacheWrite5mTokens * rates.cacheWrite5m +
-    usage.cacheWrite1hTokens * rates.cacheWrite1h +
-    usage.cacheReadTokens * rates.cacheRead +
-    usage.outputTokens * rates.output) /
+/** The prompt of one request to the model, by how each part is billed. */
+export interface RequestUsage {
+  inputTokens: number;
+  cacheWrite5mTokens: number;
+  cacheWrite1hTokens: number;
+  cacheReadTokens: number;
+}
+
+/** Every token of a request's prompt, cached or not. */
+export const promptTokens = (request: RequestUsage): number =>
+  request.inputTokens + request.cacheWrite5mTokens + request.cacheWrite1hTokens + request.cacheReadTokens;
+
+const promptCost = (request: RequestUsage, rates: Rates): number =>
+  (request.inputTokens * rates.input +
+    request.cacheWrite5mTokens * rates.cacheWrite5m +
+    request.cacheWrite1hTokens * rates.cacheWrite1h +
+    request.cacheReadTokens * rates.cacheRead) /
   1_000_000;
 
 /**
  * Cost of one model's usage in a session, or `null` for a model with no listed price.
  *
- * `longPromptShare` is the share of the session's prompt tokens that were sent
- * in requests over the model's long-prompt size, from 0 to 1. The session
- * reports usage as totals, not per request, so that share of every bucket is
- * priced at the long-prompt rates. This is exact for input and approximate for
- * output, which is not reported per request.
+ * Each request's prompt is priced at the rates for its own size, which is
+ * exact. Output is reported for the whole session only, so it is split
+ * between the normal and the long-prompt rates by the share of prompt tokens
+ * that long requests sent. On four real Haiku sessions that share was within
+ * 0.05 of the one Claude Code's own cost figure implies.
  */
-export function agentCostUsd(model: string, usage: AgentUsage, longPromptShare: number): number | null {
+export function agentCostUsd(model: string, requests: RequestUsage[], outputTokens: number): number | null {
   const price = PRICES[model];
   if (!price) return null;
-  if (!price.longPrompt) return at(usage, price.rates);
-  return (1 - longPromptShare) * at(usage, price.rates) + longPromptShare * at(usage, price.longPrompt.rates);
-}
+  const long = price.longPrompt;
+  const isLong = (request: RequestUsage): boolean => long !== undefined && promptTokens(request) > long.overTokens;
 
-/** The long-prompt size for a model, or `null` when its price does not depend on prompt size. */
-export const longPromptTokens = (model: string): number | null => PRICES[model]?.longPrompt?.overTokens ?? null;
+  let cost = 0;
+  let allTokens = 0;
+  let longTokens = 0;
+  for (const request of requests) {
+    cost += promptCost(request, long && isLong(request) ? long.rates : price.rates);
+    allTokens += promptTokens(request);
+    if (isLong(request)) longTokens += promptTokens(request);
+  }
+  const longShare = allTokens === 0 ? 0 : longTokens / allTokens;
+  const outputRate = (1 - longShare) * price.rates.output + longShare * (long?.rates.output ?? price.rates.output);
+  return cost + (outputTokens * outputRate) / 1_000_000;
+}

@@ -99,10 +99,12 @@ node src/cli.ts summarize savant-runs/<timestamp>
 
 Three things to know about the agent's numbers:
 
-- **A sample fails when the agent left its directory.** The harness reads every
-  tool call in the session and fails the sample if one named a path outside
-  the tree, if the session had any other tool, or if it connected to a Model
-  Context Protocol (MCP) server.
+- **A sample fails when the agent saw anything outside its directory.** The
+  harness reads every tool call in the session and fails the sample if a call
+  that named a path outside the tree returned an answer, if the session had
+  any other tool, or if it connected to a Model Context Protocol (MCP) server.
+  A call outside the tree that Claude Code refused showed the agent nothing,
+  so the harness counts it and keeps the sample.
 - **Cost is an estimate at list prices.** A Claude subscription does not bill
   per token, so the harness multiplies the session's token counts by the
   prices in `src/agent-cost.ts`, which records the page and the date they were

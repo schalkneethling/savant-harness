@@ -12,7 +12,7 @@
 import { spawn } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { agentCostUsd, longPromptTokens } from "./agent-cost.ts";
+import { agentCostUsd, promptTokens, type RequestUsage } from "./agent-cost.ts";
 import type { Bundle } from "./pack.ts";
 import { agentSystemPrompt, taskText, type Pass } from "./passes.ts";
 import { combine, type PassResult, type RunResult, type SampleRecord } from "./run.ts";
@@ -79,21 +79,27 @@ export interface AgentTranscript {
   cwd: string | null;
   tools: string[];
   mcpServers: string[];
-  /** Every path a tool call named. */
-  toolPaths: string[];
-  /** Prompt size of each request to the model, in tokens. */
-  promptSizes: { model: string; tokens: number }[];
+  /** Every path a tool call named, with the id of the call. */
+  toolPaths: { callId: string; path: string }[];
+  /** Ids of the tool calls that returned an error and so no content. */
+  failedCalls: string[];
+  /** The prompt of each request to the model, by how each part is billed. */
+  requests: (RequestUsage & { model: string })[];
   apiRetries: number;
   rateLimitWarnings: number;
   /** The final event, or `null` when the session ended without one. */
   result: Record<string, unknown> | null;
 }
 
-/** Tool inputs that hold a path. A Glob pattern counts when it is absolute. */
-function pathsIn(input: unknown): string[] {
+/**
+ * Tool inputs that hold a path. A Glob pattern counts when it is absolute. A
+ * Grep pattern never counts, because it is a regular expression and may start
+ * with a slash.
+ */
+function pathsIn(tool: string, input: unknown): string[] {
   if (!isRecord(input)) return [];
   const paths = [input.file_path, input.path].filter((v): v is string => typeof v === "string");
-  if (typeof input.pattern === "string" && path.isAbsolute(input.pattern)) paths.push(input.pattern);
+  if (tool === "Glob" && typeof input.pattern === "string" && path.isAbsolute(input.pattern)) paths.push(input.pattern);
   return paths;
 }
 
@@ -104,7 +110,8 @@ export function readTranscript(output: string): AgentTranscript {
     tools: [],
     mcpServers: [],
     toolPaths: [],
-    promptSizes: [],
+    failedCalls: [],
+    requests: [],
     apiRetries: 0,
     rateLimitWarnings: 0,
     result: null,
@@ -139,10 +146,15 @@ export function readTranscript(output: string): AgentTranscript {
       if (!seenMessages.has(id) && isRecord(message.usage)) {
         seenMessages.add(id);
         const usage = message.usage;
-        transcript.promptSizes.push({
+        const writes = isRecord(usage.cache_creation) ? usage.cache_creation : {};
+        const write1h = num(writes.ephemeral_1h_input_tokens);
+        transcript.requests.push({
           model: typeof message.model === "string" ? message.model : "",
-          tokens:
-            num(usage.input_tokens) + num(usage.cache_creation_input_tokens) + num(usage.cache_read_input_tokens),
+          inputTokens: num(usage.input_tokens),
+          // A write with no stated lifetime is counted at the five-minute rate.
+          cacheWrite5mTokens: num(usage.cache_creation_input_tokens) - write1h,
+          cacheWrite1hTokens: write1h,
+          cacheReadTokens: num(usage.cache_read_input_tokens),
         });
       }
       for (const block of Array.isArray(message.content) ? message.content : []) {
@@ -150,7 +162,14 @@ export function readTranscript(output: string): AgentTranscript {
         const callId = typeof block.id === "string" ? block.id : "";
         if (seenToolCalls.has(callId)) continue;
         seenToolCalls.add(callId);
-        transcript.toolPaths.push(...pathsIn(block.input));
+        const tool = typeof block.name === "string" ? block.name : "";
+        for (const named of pathsIn(tool, block.input)) transcript.toolPaths.push({ callId, path: named });
+      }
+    } else if (event.type === "user" && isRecord(event.message)) {
+      // A tool's answer comes back as a user event that names the call it answers.
+      for (const block of Array.isArray(event.message.content) ? event.message.content : []) {
+        if (!isRecord(block) || block.type !== "tool_result" || block.is_error !== true) continue;
+        if (typeof block.tool_use_id === "string") transcript.failedCalls.push(block.tool_use_id);
       }
     } else if (event.type === "result") {
       transcript.result = event;
@@ -190,8 +209,10 @@ export interface AgentSample {
  * Turns a finished session into a sample record.
  *
  * The sample fails when the session had a tool it should not have, connected
- * to a server, named a path outside its directory, or ended without an answer
- * in the required shape. Error messages name no file, so they are safe to
+ * to a server, got an answer from a tool call that named a path outside its
+ * directory, or ended without an answer in the required shape. A call outside
+ * the directory that returned an error showed the agent nothing, so it is
+ * counted but does not fail the sample. Error messages name no file, so they are safe to
  * publish in a run summary.
  */
 export function readSample(index: number, output: string, treeDir: string, durationMs: number): AgentSample {
@@ -201,31 +222,31 @@ export function readSample(index: number, output: string, treeDir: string, durat
 
   // Claude Code may report the directory through a symlink, such as /tmp on macOS.
   const roots = [path.resolve(treeDir), ...(transcript.cwd ? [path.resolve(transcript.cwd)] : [])];
-  const outsidePaths = transcript.toolPaths.filter((p) => !roots.some((root) => isInside(root, p)));
+  const outside = transcript.toolPaths.filter((named) => !roots.some((root) => isInside(root, named.path)));
+  const failed = new Set(transcript.failedCalls);
+  const outsidePaths = outside.filter((named) => !failed.has(named.callId)).map((named) => named.path);
+  const refusedOutsidePaths = outside.filter((named) => failed.has(named.callId)).map((named) => named.path);
   const extraTools = transcript.tools.filter(
     (tool) => tool !== ANSWER_TOOL && !(AGENT_TOOLS as readonly string[]).includes(tool),
   );
 
   let costUsd: number | null = 0;
   for (const [model, usage] of Object.entries(modelUsage)) {
-    const limit = longPromptTokens(model);
-    const sizes = transcript.promptSizes.filter((p) => p.model === model);
-    const total = sizes.reduce((sum, p) => sum + p.tokens, 0);
-    const long = limit === null ? 0 : sizes.filter((p) => p.tokens > limit).reduce((sum, p) => sum + p.tokens, 0);
-    const cost = agentCostUsd(model, usage, total === 0 ? 0 : long / total);
+    const cost = agentCostUsd(model, transcript.requests.filter((r) => r.model === model), usage.outputTokens);
     costUsd = cost === null || costUsd === null ? null : costUsd + cost;
   }
 
   const stats: AgentSampleStats = {
     modelUsage,
-    requests: transcript.promptSizes.length,
-    largestPromptTokens: transcript.promptSizes.reduce((max, p) => Math.max(max, p.tokens), 0),
+    requests: transcript.requests.length,
+    largestPromptTokens: transcript.requests.reduce((max, r) => Math.max(max, promptTokens(r)), 0),
     cliCostUsd: numOrNull(result.total_cost_usd),
     cliDurationMs: numOrNull(result.duration_ms),
     apiDurationMs: numOrNull(result.duration_api_ms),
     apiRetries: transcript.apiRetries,
     rateLimitWarnings: transcript.rateLimitWarnings,
     outsidePaths,
+    refusedOutsidePaths,
     permissionDenials: Array.isArray(result.permission_denials) ? result.permission_denials.length : 0,
   };
 
@@ -251,7 +272,7 @@ export function readSample(index: number, output: string, treeDir: string, durat
   if (transcript.result === null) error = "The session ended without a result.";
   else if (extraTools.length > 0) error = `The session had tools it should not have: ${extraTools.join(", ")}.`;
   else if (transcript.mcpServers.length > 0) error = "The session connected to an MCP server.";
-  else if (outsidePaths.length > 0) error = `${outsidePaths.length} tool calls named a path outside the agent's directory.`;
+  else if (outsidePaths.length > 0) error = `${outsidePaths.length} tool calls outside the agent's directory returned an answer.`;
   else if (result.is_error === true) error = `The session failed (${String(result.subtype ?? "unknown")}).`;
   else if (!isRecord(result.structured_output)) error = "The session returned no answer in the required shape.";
   else answer = parseAnswer(JSON.stringify(result.structured_output));

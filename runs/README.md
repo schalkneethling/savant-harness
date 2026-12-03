@@ -19,6 +19,8 @@ project that are not fixed yet.
 | `samples[].durationMs` | Wall-clock time for the sample. `null` in runs made before it was recorded. |
 | `samples[].costUsd` | Cost at list prices. For an agent run this is an estimate, because a subscription does not bill per token. |
 | `samples[].agent` | For an agent run: tokens per model, requests made, and Claude Code's own cost and duration figures. |
+| `samples[].agent.outsidePaths` | Tool calls outside the agent's directory that returned an answer. Any such call fails the sample. |
+| `samples[].agent.refusedOutsidePaths` | Tool calls outside the agent's directory that were refused, so the agent saw nothing. |
 | `findings.byQuoteCheck` | `verified` means every quote was found in the cited file. |
 | `findings.bySamplesAgreeing` | How many findings were reported by one sample, and by two. |
 | `findings.byReviewVerdict` | Verdicts from the review of findings against the code, where one was done. |

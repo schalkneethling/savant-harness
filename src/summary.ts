@@ -31,6 +31,8 @@ const agentStats = (stats: AgentSampleStats) => ({
   apiRetries: stats.apiRetries,
   rateLimitWarnings: stats.rateLimitWarnings,
   outsidePaths: stats.outsidePaths.length,
+  // Runs made before this field was recorded have none.
+  refusedOutsidePaths: stats.refusedOutsidePaths?.length ?? 0,
   permissionDenials: stats.permissionDenials,
 });
 

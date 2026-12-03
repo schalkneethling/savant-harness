@@ -84,8 +84,10 @@ export interface AgentSampleStats {
   apiRetries: number;
   /** Rate-limit notices that did not say "allowed". */
   rateLimitWarnings: number;
-  /** Tool calls that named a path outside the agent's directory. Any entry fails the sample. */
+  /** Paths outside the agent's directory whose tool call returned an answer. Any entry fails the sample. */
   outsidePaths: string[];
+  /** Paths outside the agent's directory whose tool call returned an error, so the agent saw nothing. */
+  refusedOutsidePaths: string[];
   /** Tool calls Claude Code refused. */
   permissionDenials: number;
 }
