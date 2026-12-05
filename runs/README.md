@@ -52,6 +52,11 @@ by the service and were sent again later, and `contract-mismatches` ran apart
 from the others. The failed attempts' time is included in `durationMs`. Their
 cost is not in `costUsd`, because the service reported no token usage for them.
 
+The service was under heavy load while `baseline-savant` was made, so its
+durations overstate how long Savant takes on a normal day. Four of its 26
+samples took between 52 and 91 minutes and account for 276 of the 577 minutes
+of request time; the other 22 took under 30 minutes each.
+
 | Field | Meaning |
 |---|---|
 | `mutantOutcomes` | Each predicted code change was applied and the project's tests were run. `survived` means the tests still passed, so the prediction was right. `killed` means a test failed. |
