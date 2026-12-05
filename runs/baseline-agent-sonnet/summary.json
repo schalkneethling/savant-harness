@@ -1,0 +1,1174 @@
+{
+  "source": "agent",
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "samplesPerPass": 2,
+  "createdAt": "2026-12-03T09:54:08.786Z",
+  "bundle": {
+    "files": 850,
+    "estimatedTokens": 2428193,
+    "skipped": 0
+  },
+  "passes": [
+    {
+      "id": "untrusted-input",
+      "title": "Untrusted input traced to dangerous operations",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 623808,
+            "completion_tokens": 7468,
+            "total_tokens": 631276,
+            "cached_tokens": 568270,
+            "reasoning_tokens": 2218
+          },
+          "error": null,
+          "durationMs": 95864,
+          "costUsd": 0.353595,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 32,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 55506,
+                "cacheReadTokens": 568270,
+                "outputTokens": 7468
+              }
+            },
+            "requests": 16,
+            "largestPromptTokens": 58943,
+            "cliCostUsd": 0.35359499999999994,
+            "cliDurationMs": 95072,
+            "apiDurationMs": 93047,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 323040,
+            "completion_tokens": 6218,
+            "total_tokens": 329258,
+            "cached_tokens": 285554,
+            "reasoning_tokens": 1737
+          },
+          "error": null,
+          "durationMs": 71121,
+          "costUsd": 0.2406274,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 26,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 37460,
+                "cacheReadTokens": 285554,
+                "outputTokens": 6218
+              }
+            },
+            "requests": 13,
+            "largestPromptTokens": 41341,
+            "cliCostUsd": 0.24062739999999996,
+            "cliDurationMs": 70195,
+            "apiDurationMs": 69494,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 3,
+            "ownOutputReads": 0,
+            "permissionDenials": 3
+          }
+        }
+      ],
+      "findings": {
+        "total": 2,
+        "byQuoteCheck": {
+          "verified": 2
+        },
+        "bySamplesAgreeing": {
+          "1": 1,
+          "2": 1
+        },
+        "bySeverity": {
+          "medium": 1,
+          "low": 1
+        },
+        "byReviewVerdict": {
+          "confirmed": 2
+        }
+      }
+    },
+    {
+      "id": "state-machines",
+      "title": "Implicit state machines",
+      "kind": "state-machines",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 1748259,
+            "completion_tokens": 18278,
+            "total_tokens": 1766537,
+            "cached_tokens": 1620472,
+            "reasoning_tokens": 5559
+          },
+          "error": null,
+          "durationMs": 179833,
+          "costUsd": 0.8558872,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 44,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 127743,
+                "cacheReadTokens": 1620472,
+                "outputTokens": 18278
+              }
+            },
+            "requests": 22,
+            "largestPromptTokens": 127745,
+            "cliCostUsd": 0.8558872000000002,
+            "cliDurationMs": 178891,
+            "apiDurationMs": 176023,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 3,
+            "ownOutputReads": 0,
+            "permissionDenials": 3
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 1529582,
+            "completion_tokens": 18869,
+            "total_tokens": 1548451,
+            "cached_tokens": 1415900,
+            "reasoning_tokens": 6080
+          },
+          "error": null,
+          "durationMs": 170613,
+          "costUsd": 0.7849320000000001,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 38,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 113644,
+                "cacheReadTokens": 1415900,
+                "outputTokens": 18869
+              }
+            },
+            "requests": 19,
+            "largestPromptTokens": 117848,
+            "cliCostUsd": 0.784932,
+            "cliDurationMs": 169746,
+            "apiDurationMs": 168975,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 1,
+            "ownOutputReads": 0,
+            "permissionDenials": 1
+          }
+        }
+      ],
+      "findings": {
+        "total": 10,
+        "byQuoteCheck": {
+          "verified": 10
+        },
+        "bySamplesAgreeing": {
+          "1": 9,
+          "2": 1
+        },
+        "bySeverity": {
+          "low": 6,
+          "medium": 4
+        },
+        "byReviewVerdict": {
+          "confirmed": 7,
+          "partly": 3
+        }
+      },
+      "lifecycles": 5
+    },
+    {
+      "id": "failure-paths",
+      "title": "Failure paths",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 193354,
+            "completion_tokens": 5285,
+            "total_tokens": 198639,
+            "cached_tokens": 158680,
+            "reasoning_tokens": 1041
+          },
+          "error": null,
+          "durationMs": 50613,
+          "costUsd": 0.207378,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 18,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 34656,
+                "cacheReadTokens": 158680,
+                "outputTokens": 5285
+              }
+            },
+            "requests": 9,
+            "largestPromptTokens": 38093,
+            "cliCostUsd": 0.207378,
+            "cliDurationMs": 49749,
+            "apiDurationMs": 48990,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 178843,
+            "completion_tokens": 6513,
+            "total_tokens": 185356,
+            "cached_tokens": 149094,
+            "reasoning_tokens": 1088
+          },
+          "error": null,
+          "durationMs": 55082,
+          "costUsd": 0.1989954,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 20,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 29729,
+                "cacheReadTokens": 149094,
+                "outputTokens": 6513
+              }
+            },
+            "requests": 10,
+            "largestPromptTokens": 33564,
+            "cliCostUsd": 0.1989954,
+            "cliDurationMs": 54217,
+            "apiDurationMs": 53593,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        }
+      ],
+      "findings": {
+        "total": 8,
+        "byQuoteCheck": {
+          "verified": 8
+        },
+        "bySamplesAgreeing": {
+          "1": 6,
+          "2": 2
+        },
+        "bySeverity": {
+          "medium": 5,
+          "low": 3
+        },
+        "byReviewVerdict": {
+          "confirmed": 5,
+          "partly": 3
+        }
+      }
+    },
+    {
+      "id": "invariants",
+      "title": "Invariants and the writes that break them",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 1268056,
+            "completion_tokens": 11072,
+            "total_tokens": 1279128,
+            "cached_tokens": 1175300,
+            "reasoning_tokens": 3711
+          },
+          "error": null,
+          "durationMs": 134304,
+          "costUsd": 0.59919,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 42,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 92714,
+                "cacheReadTokens": 1175300,
+                "outputTokens": 11072
+              }
+            },
+            "requests": 21,
+            "largestPromptTokens": 96151,
+            "cliCostUsd": 0.5991899999999999,
+            "cliDurationMs": 133407,
+            "apiDurationMs": 130670,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 1925890,
+            "completion_tokens": 15347,
+            "total_tokens": 1941237,
+            "cached_tokens": 1811025,
+            "reasoning_tokens": 6778
+          },
+          "error": null,
+          "durationMs": 186605,
+          "costUsd": 0.7939205,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 56,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 114809,
+                "cacheReadTokens": 1811025,
+                "outputTokens": 15347
+              }
+            },
+            "requests": 28,
+            "largestPromptTokens": 118626,
+            "cliCostUsd": 0.7939205000000001,
+            "cliDurationMs": 185845,
+            "apiDurationMs": 183133,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        }
+      ],
+      "findings": {
+        "total": 2,
+        "byQuoteCheck": {
+          "verified": 2
+        },
+        "bySamplesAgreeing": {
+          "2": 2
+        },
+        "bySeverity": {
+          "medium": 1,
+          "low": 1
+        },
+        "byReviewVerdict": {
+          "confirmed": 1,
+          "partly": 1
+        }
+      }
+    },
+    {
+      "id": "odd-one-out",
+      "title": "Conventions broken in a few places",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 6614159,
+            "completion_tokens": 28596,
+            "total_tokens": 6642755,
+            "cached_tokens": 6408828,
+            "reasoning_tokens": 7093
+          },
+          "error": null,
+          "durationMs": 354416,
+          "costUsd": 1.7479188000000003,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 124,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 205207,
+                "cacheReadTokens": 6408828,
+                "outputTokens": 28596
+              }
+            },
+            "requests": 62,
+            "largestPromptTokens": 205209,
+            "cliCostUsd": 1.7479187999999994,
+            "cliDurationMs": 353341,
+            "apiDurationMs": 350179,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 4173381,
+            "completion_tokens": 23276,
+            "total_tokens": 4196657,
+            "cached_tokens": 4018728,
+            "reasoning_tokens": 7624
+          },
+          "error": null,
+          "durationMs": 285512,
+          "costUsd": 1.2530568000000002,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 94,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 154559,
+                "cacheReadTokens": 4018728,
+                "outputTokens": 23276
+              }
+            },
+            "requests": 47,
+            "largestPromptTokens": 158385,
+            "cliCostUsd": 1.2530567999999995,
+            "cliDurationMs": 284912,
+            "apiDurationMs": 281836,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        }
+      ],
+      "findings": {
+        "total": 5,
+        "byQuoteCheck": {
+          "verified": 5
+        },
+        "bySamplesAgreeing": {
+          "1": 5
+        },
+        "bySeverity": {
+          "medium": 2,
+          "low": 3
+        },
+        "byReviewVerdict": {
+          "partly": 1,
+          "confirmed": 4
+        }
+      }
+    },
+    {
+      "id": "broken-windows",
+      "title": "Broken windows",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 731597,
+            "completion_tokens": 12124,
+            "total_tokens": 743721,
+            "cached_tokens": 673402,
+            "reasoning_tokens": 2850
+          },
+          "error": null,
+          "durationMs": 111732,
+          "costUsd": 0.4212842,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 38,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 58157,
+                "cacheReadTokens": 673402,
+                "outputTokens": 12124
+              }
+            },
+            "requests": 19,
+            "largestPromptTokens": 61594,
+            "cliCostUsd": 0.4212842,
+            "cliDurationMs": 110981,
+            "apiDurationMs": 110004,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 3707006,
+            "completion_tokens": 30723,
+            "total_tokens": 3737729,
+            "cached_tokens": 3566828,
+            "reasoning_tokens": 9412
+          },
+          "error": null,
+          "durationMs": 313818,
+          "costUsd": 1.2244408000000002,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 92,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 140086,
+                "cacheReadTokens": 3566828,
+                "outputTokens": 30723
+              }
+            },
+            "requests": 46,
+            "largestPromptTokens": 144354,
+            "cliCostUsd": 1.2244408000000002,
+            "cliDurationMs": 313011,
+            "apiDurationMs": 309980,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        }
+      ],
+      "findings": {
+        "total": 19,
+        "byQuoteCheck": {
+          "verified": 19
+        },
+        "bySamplesAgreeing": {
+          "1": 14,
+          "2": 5
+        },
+        "bySeverity": {
+          "medium": 4,
+          "low": 14,
+          "high": 1
+        },
+        "byReviewVerdict": {
+          "confirmed": 18,
+          "partly": 1
+        }
+      }
+    },
+    {
+      "id": "contract-mismatches",
+      "title": "Mismatches across boundaries",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 1608805,
+            "completion_tokens": 13471,
+            "total_tokens": 1622276,
+            "cached_tokens": 1537648,
+            "reasoning_tokens": 2489
+          },
+          "error": null,
+          "durationMs": 155245,
+          "costUsd": 0.5729667999999999,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 68,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 71089,
+                "cacheReadTokens": 1537648,
+                "outputTokens": 13471
+              }
+            },
+            "requests": 34,
+            "largestPromptTokens": 74526,
+            "cliCostUsd": 0.5729668,
+            "cliDurationMs": 154461,
+            "apiDurationMs": 152127,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 177111,
+            "completion_tokens": 2941,
+            "total_tokens": 180052,
+            "cached_tokens": 151897,
+            "reasoning_tokens": 459
+          },
+          "error": null,
+          "durationMs": 32429,
+          "costUsd": 0.1454197,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 18,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 25196,
+                "cacheReadTokens": 151897,
+                "outputTokens": 2941
+              }
+            },
+            "requests": 9,
+            "largestPromptTokens": 29037,
+            "cliCostUsd": 0.14541969999999999,
+            "cliDurationMs": 31783,
+            "apiDurationMs": 30029,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        }
+      ],
+      "findings": {
+        "total": 2,
+        "byQuoteCheck": {
+          "verified": 2
+        },
+        "bySamplesAgreeing": {
+          "1": 2
+        },
+        "bySeverity": {
+          "medium": 2
+        },
+        "byReviewVerdict": {
+          "confirmed": 2
+        }
+      }
+    },
+    {
+      "id": "duplicated-knowledge",
+      "title": "Duplicated rules that have drifted",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 3545998,
+            "completion_tokens": 21845,
+            "total_tokens": 3567843,
+            "cached_tokens": 3408698,
+            "reasoning_tokens": 6387
+          },
+          "error": null,
+          "durationMs": 246947,
+          "costUsd": 1.1083318,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 94,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 137206,
+                "cacheReadTokens": 3408698,
+                "outputTokens": 21845
+              }
+            },
+            "requests": 47,
+            "largestPromptTokens": 140643,
+            "cliCostUsd": 1.1083318000000002,
+            "cliDurationMs": 246298,
+            "apiDurationMs": 244793,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 1836595,
+            "completion_tokens": 18609,
+            "total_tokens": 1855204,
+            "cached_tokens": 1742909,
+            "reasoning_tokens": 4584
+          },
+          "error": null,
+          "durationMs": 205455,
+          "costUsd": 0.7349889,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 68,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 93618,
+                "cacheReadTokens": 1742909,
+                "outputTokens": 18609
+              }
+            },
+            "requests": 34,
+            "largestPromptTokens": 97397,
+            "cliCostUsd": 0.7349889,
+            "cliDurationMs": 204694,
+            "apiDurationMs": 203515,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        }
+      ],
+      "findings": {
+        "total": 9,
+        "byQuoteCheck": {
+          "verified": 9
+        },
+        "bySamplesAgreeing": {
+          "1": 9
+        },
+        "bySeverity": {
+          "medium": 4,
+          "low": 5
+        },
+        "byReviewVerdict": {
+          "partly": 3,
+          "confirmed": 6
+        }
+      }
+    },
+    {
+      "id": "tests-vs-behavior",
+      "title": "Tests versus behavior",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 836925,
+            "completion_tokens": 12025,
+            "total_tokens": 848950,
+            "cached_tokens": 758626,
+            "reasoning_tokens": 2737
+          },
+          "error": null,
+          "durationMs": 124943,
+          "costUsd": 0.5092285999999999,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 40,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 78259,
+                "cacheReadTokens": 758626,
+                "outputTokens": 12025
+              }
+            },
+            "requests": 20,
+            "largestPromptTokens": 81696,
+            "cliCostUsd": 0.5092285999999999,
+            "cliDurationMs": 124270,
+            "apiDurationMs": 122117,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 505599,
+            "completion_tokens": 8720,
+            "total_tokens": 514319,
+            "cached_tokens": 430604,
+            "reasoning_tokens": 1601
+          },
+          "error": null,
+          "durationMs": 90127,
+          "costUsd": 0.43019240000000003,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 24,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 74971,
+                "cacheReadTokens": 430604,
+                "outputTokens": 8720
+              }
+            },
+            "requests": 12,
+            "largestPromptTokens": 78784,
+            "cliCostUsd": 0.4301923999999999,
+            "cliDurationMs": 89339,
+            "apiDurationMs": 83950,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        }
+      ],
+      "findings": {
+        "total": 6,
+        "byQuoteCheck": {
+          "verified": 6
+        },
+        "bySamplesAgreeing": {
+          "1": 3,
+          "2": 3
+        },
+        "bySeverity": {
+          "medium": 2,
+          "low": 4
+        },
+        "byReviewVerdict": {
+          "confirmed": 6
+        }
+      }
+    },
+    {
+      "id": "test-level",
+      "title": "Tests written at the wrong level",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 737520,
+            "completion_tokens": 7317,
+            "total_tokens": 744837,
+            "cached_tokens": 643356,
+            "reasoning_tokens": 1982
+          },
+          "error": null,
+          "durationMs": 79268,
+          "costUsd": 0.5141136000000001,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 24,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 94140,
+                "cacheReadTokens": 643356,
+                "outputTokens": 7317
+              }
+            },
+            "requests": 12,
+            "largestPromptTokens": 97577,
+            "cliCostUsd": 0.5141136000000001,
+            "cliDurationMs": 78539,
+            "apiDurationMs": 74539,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 191487,
+            "completion_tokens": 5007,
+            "total_tokens": 196494,
+            "cached_tokens": 113689,
+            "reasoning_tokens": 1163
+          },
+          "error": null,
+          "durationMs": 46682,
+          "costUsd": 0.3726069,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 12,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 77786,
+                "cacheReadTokens": 113689,
+                "outputTokens": 5007
+              }
+            },
+            "requests": 6,
+            "largestPromptTokens": 81687,
+            "cliCostUsd": 0.3726069000000001,
+            "cliDurationMs": 45941,
+            "apiDurationMs": 45405,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        }
+      ],
+      "findings": {
+        "total": 6,
+        "byQuoteCheck": {
+          "verified": 6
+        },
+        "bySamplesAgreeing": {
+          "1": 5,
+          "2": 1
+        },
+        "bySeverity": {
+          "medium": 4,
+          "low": 2
+        },
+        "byReviewVerdict": {
+          "confirmed": 4,
+          "partly": 2
+        }
+      }
+    },
+    {
+      "id": "mutants",
+      "title": "Predicted surviving mutants",
+      "kind": "mutants",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 1417669,
+            "completion_tokens": 19654,
+            "total_tokens": 1437323,
+            "cached_tokens": 1303413,
+            "reasoning_tokens": 6718
+          },
+          "error": null,
+          "durationMs": 171684,
+          "costUsd": 0.7838133,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 46,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 114210,
+                "cacheReadTokens": 1303413,
+                "outputTokens": 19654
+              }
+            },
+            "requests": 23,
+            "largestPromptTokens": 114212,
+            "cliCostUsd": 0.7838133,
+            "cliDurationMs": 170918,
+            "apiDurationMs": 169976,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 656013,
+            "completion_tokens": 11185,
+            "total_tokens": 667198,
+            "cached_tokens": 575425,
+            "reasoning_tokens": 2005
+          },
+          "error": null,
+          "durationMs": 101545,
+          "costUsd": 0.49168449999999997,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 30,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 80558,
+                "cacheReadTokens": 575425,
+                "outputTokens": 11185
+              }
+            },
+            "requests": 15,
+            "largestPromptTokens": 84464,
+            "cliCostUsd": 0.4916844999999999,
+            "cliDurationMs": 100756,
+            "apiDurationMs": 100046,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        }
+      ],
+      "findings": {
+        "total": 0,
+        "byQuoteCheck": {},
+        "bySamplesAgreeing": {},
+        "bySeverity": {},
+        "byReviewVerdict": {}
+      },
+      "mutants": {
+        "total": 42,
+        "bySamplesAgreeing": {
+          "1": 33,
+          "2": 9
+        }
+      }
+    },
+    {
+      "id": "architecture",
+      "title": "Real structure versus intended structure",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 423381,
+            "completion_tokens": 11902,
+            "total_tokens": 435283,
+            "cached_tokens": 370435,
+            "reasoning_tokens": 2264
+          },
+          "error": null,
+          "durationMs": 97693,
+          "costUsd": 0.3677955,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 26,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 52920,
+                "cacheReadTokens": 370435,
+                "outputTokens": 11902
+              }
+            },
+            "requests": 13,
+            "largestPromptTokens": 56357,
+            "cliCostUsd": 0.36779549999999994,
+            "cliDurationMs": 97088,
+            "apiDurationMs": 92856,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 1,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 579788,
+            "completion_tokens": 17205,
+            "total_tokens": 596993,
+            "cached_tokens": 520539,
+            "reasoning_tokens": 3266
+          },
+          "error": null,
+          "durationMs": 140070,
+          "costUsd": 0.46103590000000005,
+          "agent": {
+            "modelUsage": {
+              "claude-sonnet-5-5": {
+                "inputTokens": 32,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 59217,
+                "cacheReadTokens": 520539,
+                "outputTokens": 17205
+              }
+            },
+            "requests": 16,
+            "largestPromptTokens": 63050,
+            "cliCostUsd": 0.46103590000000005,
+            "cliDurationMs": 139393,
+            "apiDurationMs": 138662,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 1,
+            "permissionDenials": 0
+          }
+        }
+      ],
+      "findings": {
+        "total": 17,
+        "byQuoteCheck": {
+          "verified": 16,
+          "partial": 1
+        },
+        "bySamplesAgreeing": {
+          "1": 13,
+          "2": 4
+        },
+        "bySeverity": {
+          "medium": 8,
+          "low": 6,
+          "high": 3
+        },
+        "byReviewVerdict": {
+          "confirmed": 8,
+          "partly": 9
+        }
+      }
+    }
+  ],
+  "mutantOutcomes": {
+    "survived": 40,
+    "killed": 2
+  }
+}
