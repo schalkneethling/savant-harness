@@ -6,9 +6,8 @@
  * data and must never be able to add markup or script to the page.
  */
 import path from "node:path";
-import { costUsd } from "./client.ts";
 import { REVIEW_LABEL } from "./report.ts";
-import type { PassResult, RunResult } from "./run.ts";
+import { sampleCostUsd, type PassResult, type RunResult } from "./run.ts";
 import type { Usage } from "./types.ts";
 import type { CheckedEvidence, CheckedFinding, CheckedMutant, QuoteCheck } from "./verify.ts";
 
@@ -163,7 +162,7 @@ function summaryRow(pass: PassResult, samples: number): string {
   const usages = usagesOf(pass);
   const prompt = usages.reduce((sum, u) => sum + u.prompt_tokens, 0);
   const cached = usages.reduce((sum, u) => sum + u.cached_tokens, 0);
-  const cost = usages.reduce((sum, u) => sum + costUsd(u), 0);
+  const cost = pass.samples.reduce((sum, s) => sum + (sampleCostUsd(s) ?? 0), 0);
   const failed = pass.samples.filter((s) => s.error !== null).length;
   const results =
     pass.kind === "mutants"
@@ -191,7 +190,7 @@ export function renderHtmlReport(run: RunResult): string {
   const project = path.basename(run.root);
   const findings = run.passes.flatMap((p) => p.findings);
   const usages = run.passes.flatMap(usagesOf);
-  const totalCost = usages.reduce((sum, u) => sum + costUsd(u), 0);
+  const totalCost = run.passes.flatMap((p) => p.samples).reduce((sum, s) => sum + (sampleCostUsd(s) ?? 0), 0);
   const prompt = usages.reduce((sum, u) => sum + u.prompt_tokens, 0);
   const cached = usages.reduce((sum, u) => sum + u.cached_tokens, 0);
   const output = usages.reduce((sum, u) => sum + u.completion_tokens, 0);

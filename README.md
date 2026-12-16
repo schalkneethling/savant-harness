@@ -60,6 +60,60 @@ node src/cli.ts html savant-runs/<timestamp>
 
 `node src/cli.ts help` lists every option.
 
+## Comparing with an agent that searches the files
+
+The baseline for the whole-codebase prompt is an agent that reads the same
+files from disk with search tools. The agent is Claude Code in non-interactive
+mode, limited to its `Read`, `Grep`, and `Glob` tools. It gets each pass's task
+text unchanged and must answer in the same JSON shape, so the same quote check
+and merge run on its answer.
+
+Write the files of a run's bundle to a directory outside any repository, so
+the agent sees exactly what the model saw and nothing else:
+
+```bash
+node src/cli.ts unpack savant-runs/<timestamp> --tree ~/agent-tree
+```
+
+Run the passes through the agent. This needs the `claude` command, signed in:
+
+```bash
+node src/cli.ts agent savant-runs/<timestamp> --tree ~/agent-tree --model claude-sonnet-5-5
+```
+
+Pair up the findings of the two runs. This writes `candidates.json`, the pairs
+that cite the same file, for a reviewer to judge as the same defect or not.
+Pass the decisions back with `--matches` to get the counts in
+`comparison.json`:
+
+```bash
+node src/cli.ts compare savant-runs/<timestamp> savant-runs/<agent-timestamp> --out savant-runs/comparison
+```
+
+Print a run as counts, token usage, and durations only, which is what
+[`runs/`](runs/README.md) holds:
+
+```bash
+node src/cli.ts summarize savant-runs/<timestamp>
+```
+
+Three things to know about the agent's numbers:
+
+- **A sample fails when the agent saw anything outside its directory.** The
+  harness reads every tool call in the session and fails the sample if a call
+  that named a path outside the tree returned an answer, if the session had
+  any other tool, or if it connected to a Model Context Protocol (MCP) server.
+  A call outside the tree that Claude Code refused showed the agent nothing,
+  so the harness counts it and keeps the sample. Claude Code saves a tool
+  answer that is too long to a file of its own, and a read of that file also
+  keeps the sample, because it holds only what a search of the tree returned.
+- **Cost is an estimate at list prices.** A Claude subscription does not bill
+  per token, so the harness multiplies the session's token counts by the
+  prices in `src/agent-cost.ts`, which records the page and the date they were
+  read from. It also keeps Claude Code's own estimate to cross-check.
+- **Time is wall-clock per sample**, measured the same way for both kinds of
+  run, from starting the request or the agent to reading its answer.
+
 ## How a run works
 
 ```
@@ -130,6 +184,11 @@ Each run writes a directory under `savant-runs/`:
 | `raw/<pass>-<n>.json` | Each response, including the model's reasoning text. |
 | `mutants.md`, `mutants.json` | Written by the `mutants` command. |
 | `report.html` | Written by the `html` command. |
+| `raw/<pass>-<n>.jsonl` | For an agent run: every event of the session, tool calls included. |
+| `candidates.json`, `comparison.json` | Written by the `compare` command to its `--out` directory. |
+
+`manifest.json` also records the commit the files were read at and the options
+they were packed with, when the codebase is a git repository.
 
 ## What is not verified
 

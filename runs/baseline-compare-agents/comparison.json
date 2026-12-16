@@ -1,0 +1,373 @@
+{
+  "left": {
+    "source": "agent",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "samplesPerPass": 2
+  },
+  "right": {
+    "source": "agent",
+    "model": "claude-haiku-5-5",
+    "effort": "high",
+    "samplesPerPass": 2
+  },
+  "undecidedCandidates": 0,
+  "passes": [
+    {
+      "id": "untrusted-input",
+      "left": {
+        "findings": 2,
+        "matched": 1,
+        "matchedInAnotherPass": 0,
+        "only": 1,
+        "byReviewVerdict": {
+          "confirmed": 2
+        },
+        "mutants": 0,
+        "costUsd": 0.5942224,
+        "durationMs": 166985,
+        "failedSamples": 0
+      },
+      "right": {
+        "findings": 4,
+        "matched": 1,
+        "matchedInAnotherPass": 0,
+        "only": 3,
+        "byReviewVerdict": {
+          "confirmed": 4
+        },
+        "mutants": 0,
+        "costUsd": 0.7821412656212678,
+        "durationMs": 525513,
+        "failedSamples": 0
+      }
+    },
+    {
+      "id": "state-machines",
+      "left": {
+        "findings": 10,
+        "matched": 3,
+        "matchedInAnotherPass": 0,
+        "only": 7,
+        "byReviewVerdict": {
+          "confirmed": 7,
+          "partly": 3
+        },
+        "mutants": 0,
+        "costUsd": 1.6408192000000001,
+        "durationMs": 350446,
+        "failedSamples": 0
+      },
+      "right": {
+        "findings": 4,
+        "matched": 4,
+        "matchedInAnotherPass": 0,
+        "only": 0,
+        "byReviewVerdict": {
+          "confirmed": 4
+        },
+        "mutants": 0,
+        "costUsd": 0.7466480860901302,
+        "durationMs": 612062,
+        "failedSamples": 0
+      }
+    },
+    {
+      "id": "failure-paths",
+      "left": {
+        "findings": 8,
+        "matched": 3,
+        "matchedInAnotherPass": 0,
+        "only": 5,
+        "byReviewVerdict": {
+          "confirmed": 5,
+          "partly": 3
+        },
+        "mutants": 0,
+        "costUsd": 0.4063734,
+        "durationMs": 105695,
+        "failedSamples": 0
+      },
+      "right": {
+        "findings": 11,
+        "matched": 3,
+        "matchedInAnotherPass": 0,
+        "only": 8,
+        "byReviewVerdict": {
+          "confirmed": 9,
+          "partly": 2
+        },
+        "mutants": 0,
+        "costUsd": 0.8921385522431469,
+        "durationMs": 643028,
+        "failedSamples": 0
+      }
+    },
+    {
+      "id": "invariants",
+      "left": {
+        "findings": 2,
+        "matched": 0,
+        "matchedInAnotherPass": 1,
+        "only": 1,
+        "byReviewVerdict": {
+          "confirmed": 1,
+          "partly": 1
+        },
+        "mutants": 0,
+        "costUsd": 1.3931105000000001,
+        "durationMs": 320909,
+        "failedSamples": 0
+      },
+      "right": {
+        "findings": 5,
+        "matched": 0,
+        "matchedInAnotherPass": 0,
+        "only": 5,
+        "byReviewVerdict": {
+          "confirmed": 5
+        },
+        "mutants": 0,
+        "costUsd": 0.745321675860698,
+        "durationMs": 668073,
+        "failedSamples": 0
+      }
+    },
+    {
+      "id": "odd-one-out",
+      "left": {
+        "findings": 5,
+        "matched": 3,
+        "matchedInAnotherPass": 0,
+        "only": 2,
+        "byReviewVerdict": {
+          "partly": 1,
+          "confirmed": 4
+        },
+        "mutants": 0,
+        "costUsd": 3.0009756000000003,
+        "durationMs": 639928,
+        "failedSamples": 0
+      },
+      "right": {
+        "findings": 4,
+        "matched": 3,
+        "matchedInAnotherPass": 1,
+        "only": 0,
+        "byReviewVerdict": {
+          "confirmed": 4
+        },
+        "mutants": 0,
+        "costUsd": 0.9690629719188805,
+        "durationMs": 621378,
+        "failedSamples": 0
+      }
+    },
+    {
+      "id": "broken-windows",
+      "left": {
+        "findings": 19,
+        "matched": 6,
+        "matchedInAnotherPass": 0,
+        "only": 13,
+        "byReviewVerdict": {
+          "confirmed": 18,
+          "partly": 1
+        },
+        "mutants": 0,
+        "costUsd": 1.645725,
+        "durationMs": 425550,
+        "failedSamples": 0
+      },
+      "right": {
+        "findings": 14,
+        "matched": 6,
+        "matchedInAnotherPass": 0,
+        "only": 8,
+        "byReviewVerdict": {
+          "confirmed": 13,
+          "partly": 1
+        },
+        "mutants": 0,
+        "costUsd": 1.684852357470996,
+        "durationMs": 894080,
+        "failedSamples": 0
+      }
+    },
+    {
+      "id": "contract-mismatches",
+      "left": {
+        "findings": 2,
+        "matched": 0,
+        "matchedInAnotherPass": 2,
+        "only": 0,
+        "byReviewVerdict": {
+          "confirmed": 2
+        },
+        "mutants": 0,
+        "costUsd": 0.7183864999999999,
+        "durationMs": 187674,
+        "failedSamples": 0
+      },
+      "right": {
+        "findings": 1,
+        "matched": 0,
+        "matchedInAnotherPass": 0,
+        "only": 1,
+        "byReviewVerdict": {
+          "confirmed": 1
+        },
+        "mutants": 0,
+        "costUsd": 1.7648916133260153,
+        "durationMs": 732977,
+        "failedSamples": 0
+      }
+    },
+    {
+      "id": "duplicated-knowledge",
+      "left": {
+        "findings": 9,
+        "matched": 3,
+        "matchedInAnotherPass": 0,
+        "only": 6,
+        "byReviewVerdict": {
+          "partly": 3,
+          "confirmed": 6
+        },
+        "mutants": 0,
+        "costUsd": 1.8433207,
+        "durationMs": 452402,
+        "failedSamples": 0
+      },
+      "right": {
+        "findings": 8,
+        "matched": 3,
+        "matchedInAnotherPass": 0,
+        "only": 5,
+        "byReviewVerdict": {
+          "confirmed": 8
+        },
+        "mutants": 0,
+        "costUsd": 1.5327041411913815,
+        "durationMs": 765799,
+        "failedSamples": 0
+      }
+    },
+    {
+      "id": "tests-vs-behavior",
+      "left": {
+        "findings": 6,
+        "matched": 1,
+        "matchedInAnotherPass": 0,
+        "only": 5,
+        "byReviewVerdict": {
+          "confirmed": 6
+        },
+        "mutants": 0,
+        "costUsd": 0.939421,
+        "durationMs": 215070,
+        "failedSamples": 0
+      },
+      "right": {
+        "findings": 9,
+        "matched": 1,
+        "matchedInAnotherPass": 0,
+        "only": 8,
+        "byReviewVerdict": {
+          "confirmed": 9
+        },
+        "mutants": 0,
+        "costUsd": 0.7847217112486958,
+        "durationMs": 564339,
+        "failedSamples": 0
+      }
+    },
+    {
+      "id": "test-level",
+      "left": {
+        "findings": 6,
+        "matched": 2,
+        "matchedInAnotherPass": 0,
+        "only": 4,
+        "byReviewVerdict": {
+          "confirmed": 4,
+          "partly": 2
+        },
+        "mutants": 0,
+        "costUsd": 0.8867205,
+        "durationMs": 125950,
+        "failedSamples": 0
+      },
+      "right": {
+        "findings": 4,
+        "matched": 2,
+        "matchedInAnotherPass": 0,
+        "only": 2,
+        "byReviewVerdict": {
+          "confirmed": 3,
+          "partly": 1
+        },
+        "mutants": 0,
+        "costUsd": 0.5964916467009242,
+        "durationMs": 339762,
+        "failedSamples": 0
+      }
+    },
+    {
+      "id": "mutants",
+      "left": {
+        "findings": 0,
+        "matched": 0,
+        "matchedInAnotherPass": 0,
+        "only": 0,
+        "byReviewVerdict": {},
+        "mutants": 42,
+        "costUsd": 1.2754978000000001,
+        "durationMs": 273229,
+        "failedSamples": 0
+      },
+      "right": {
+        "findings": 0,
+        "matched": 0,
+        "matchedInAnotherPass": 0,
+        "only": 0,
+        "byReviewVerdict": {},
+        "mutants": 35,
+        "costUsd": 0.8727538577472713,
+        "durationMs": 692180,
+        "failedSamples": 0
+      }
+    },
+    {
+      "id": "architecture",
+      "left": {
+        "findings": 17,
+        "matched": 12,
+        "matchedInAnotherPass": 0,
+        "only": 5,
+        "byReviewVerdict": {
+          "confirmed": 8,
+          "partly": 9
+        },
+        "mutants": 0,
+        "costUsd": 0.8288314000000001,
+        "durationMs": 237763,
+        "failedSamples": 0
+      },
+      "right": {
+        "findings": 16,
+        "matched": 11,
+        "matchedInAnotherPass": 0,
+        "only": 5,
+        "byReviewVerdict": {
+          "confirmed": 14,
+          "partly": 2
+        },
+        "mutants": 0,
+        "costUsd": 0.5313097822234552,
+        "durationMs": 601925,
+        "failedSamples": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,1166 @@
+{
+  "source": "agent",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "samplesPerPass": 2,
+  "createdAt": "2026-12-03T10:34:58.465Z",
+  "bundle": {
+    "files": 850,
+    "estimatedTokens": 2428193,
+    "skipped": 0
+  },
+  "passes": [
+    {
+      "id": "untrusted-input",
+      "title": "Untrusted input traced to dangerous operations",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 5600194,
+            "completion_tokens": 47094,
+            "total_tokens": 5647288,
+            "cached_tokens": 5417264,
+            "reasoning_tokens": 29675
+          },
+          "error": null,
+          "durationMs": 278556,
+          "costUsd": 0.4304351244474746,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 102,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 182828,
+                "cacheReadTokens": 5417264,
+                "outputTokens": 47094
+              }
+            },
+            "requests": 51,
+            "largestPromptTokens": 186265,
+            "cliCostUsd": 0.4256319999999999,
+            "cliDurationMs": 277628,
+            "apiDurationMs": 272936,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 4461399,
+            "completion_tokens": 41042,
+            "total_tokens": 4502441,
+            "cached_tokens": 4297102,
+            "reasoning_tokens": 25535
+          },
+          "error": null,
+          "durationMs": 246957,
+          "costUsd": 0.3517061411737933,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 90,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 164207,
+                "cacheReadTokens": 4297102,
+                "outputTokens": 41042
+              }
+            },
+            "requests": 45,
+            "largestPromptTokens": 168088,
+            "cliCostUsd": 0.34328938,
+            "cliDurationMs": 246207,
+            "apiDurationMs": 240726,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        }
+      ],
+      "findings": {
+        "total": 4,
+        "byQuoteCheck": {
+          "verified": 4
+        },
+        "bySamplesAgreeing": {
+          "1": 4
+        },
+        "bySeverity": {
+          "low": 4
+        },
+        "byReviewVerdict": {
+          "confirmed": 4
+        }
+      }
+    },
+    {
+      "id": "state-machines",
+      "title": "Implicit state machines",
+      "kind": "state-machines",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 4081447,
+            "completion_tokens": 55941,
+            "total_tokens": 4137388,
+            "cached_tokens": 3920975,
+            "reasoning_tokens": 36758
+          },
+          "error": null,
+          "durationMs": 297755,
+          "costUsd": 0.3643922026377091,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 76,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 160396,
+                "cacheReadTokens": 3920975,
+                "outputTokens": 55941
+              }
+            },
+            "requests": 38,
+            "largestPromptTokens": 160398,
+            "cliCostUsd": 0.3653758100000001,
+            "cliDurationMs": 297032,
+            "apiDurationMs": 293512,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 4408851,
+            "completion_tokens": 57916,
+            "total_tokens": 4466767,
+            "cached_tokens": 4242747,
+            "reasoning_tokens": 37972
+          },
+          "error": null,
+          "durationMs": 314307,
+          "costUsd": 0.3822558834524211,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 86,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 166018,
+                "cacheReadTokens": 4242747,
+                "outputTokens": 57916
+              }
+            },
+            "requests": 43,
+            "largestPromptTokens": 170222,
+            "cliCostUsd": 0.38675958999999993,
+            "cliDurationMs": 313398,
+            "apiDurationMs": 307969,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        }
+      ],
+      "findings": {
+        "total": 4,
+        "byQuoteCheck": {
+          "verified": 4
+        },
+        "bySamplesAgreeing": {
+          "1": 4
+        },
+        "bySeverity": {
+          "medium": 3,
+          "low": 1
+        },
+        "byReviewVerdict": {
+          "confirmed": 4
+        }
+      },
+      "lifecycles": 9
+    },
+    {
+      "id": "failure-paths",
+      "title": "Failure paths",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 5109507,
+            "completion_tokens": 45949,
+            "total_tokens": 5155456,
+            "cached_tokens": 4942636,
+            "reasoning_tokens": 23073
+          },
+          "error": null,
+          "durationMs": 276771,
+          "costUsd": 0.36262946832103765,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 108,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 166763,
+                "cacheReadTokens": 4942636,
+                "outputTokens": 45949
+              }
+            },
+            "requests": 54,
+            "largestPromptTokens": 170200,
+            "cliCostUsd": 0.35620665999999995,
+            "cliDurationMs": 275966,
+            "apiDurationMs": 274490,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 7447077,
+            "completion_tokens": 59942,
+            "total_tokens": 7507019,
+            "cached_tokens": 7253557,
+            "reasoning_tokens": 37206
+          },
+          "error": null,
+          "durationMs": 366257,
+          "costUsd": 0.5295090839221093,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 142,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 193378,
+                "cacheReadTokens": 7253557,
+                "outputTokens": 59942
+              }
+            },
+            "requests": 71,
+            "largestPromptTokens": 197213,
+            "cliCostUsd": 0.52827033,
+            "cliDurationMs": 365564,
+            "apiDurationMs": 360153,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 1,
+            "ownOutputReads": 0,
+            "permissionDenials": 1
+          }
+        }
+      ],
+      "findings": {
+        "total": 11,
+        "byQuoteCheck": {
+          "verified": 11
+        },
+        "bySamplesAgreeing": {
+          "1": 11
+        },
+        "bySeverity": {
+          "high": 1,
+          "medium": 3,
+          "low": 7
+        },
+        "byReviewVerdict": {
+          "confirmed": 9,
+          "partly": 2
+        }
+      }
+    },
+    {
+      "id": "invariants",
+      "title": "Invariants and the writes that break them",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 5889048,
+            "completion_tokens": 66641,
+            "total_tokens": 5955689,
+            "cached_tokens": 5703590,
+            "reasoning_tokens": 48334
+          },
+          "error": null,
+          "durationMs": 349857,
+          "costUsd": 0.4780259227708654,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 106,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 185352,
+                "cacheReadTokens": 5703590,
+                "outputTokens": 66641
+              }
+            },
+            "requests": 53,
+            "largestPromptTokens": 188789,
+            "cliCostUsd": 0.4783110399999999,
+            "cliDurationMs": 348561,
+            "apiDurationMs": 347264,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 4092665,
+            "completion_tokens": 55940,
+            "total_tokens": 4148605,
+            "cached_tokens": 3955092,
+            "reasoning_tokens": 39705
+          },
+          "error": null,
+          "durationMs": 318216,
+          "costUsd": 0.2672957530898326,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 104,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 137469,
+                "cacheReadTokens": 3955092,
+                "outputTokens": 55940
+              }
+            },
+            "requests": 52,
+            "largestPromptTokens": 141286,
+            "cliCostUsd": 0.26826836,
+            "cliDurationMs": 317521,
+            "apiDurationMs": 313504,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        }
+      ],
+      "findings": {
+        "total": 5,
+        "byQuoteCheck": {
+          "verified": 5
+        },
+        "bySamplesAgreeing": {
+          "1": 5
+        },
+        "bySeverity": {
+          "medium": 3,
+          "low": 2
+        },
+        "byReviewVerdict": {
+          "confirmed": 5
+        }
+      }
+    },
+    {
+      "id": "odd-one-out",
+      "title": "Conventions broken in a few places",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 4807687,
+            "completion_tokens": 39002,
+            "total_tokens": 4846689,
+            "cached_tokens": 4657687,
+            "reasoning_tokens": 22126
+          },
+          "error": null,
+          "durationMs": 253789,
+          "costUsd": 0.30504728149524085,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 112,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 149888,
+                "cacheReadTokens": 4657687,
+                "outputTokens": 39002
+              }
+            },
+            "requests": 56,
+            "largestPromptTokens": 149890,
+            "cliCostUsd": 0.29997823,
+            "cliDurationMs": 252985,
+            "apiDurationMs": 251343,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 9465968,
+            "completion_tokens": 56945,
+            "total_tokens": 9522913,
+            "cached_tokens": 9252446,
+            "reasoning_tokens": 28663
+          },
+          "error": null,
+          "durationMs": 367589,
+          "costUsd": 0.6640156904236396,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 156,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 213366,
+                "cacheReadTokens": 9252446,
+                "outputTokens": 56945
+              }
+            },
+            "requests": 78,
+            "largestPromptTokens": 217192,
+            "cliCostUsd": 0.6492075600000001,
+            "cliDurationMs": 366446,
+            "apiDurationMs": 361195,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        }
+      ],
+      "findings": {
+        "total": 4,
+        "byQuoteCheck": {
+          "verified": 3,
+          "partial": 1
+        },
+        "bySamplesAgreeing": {
+          "1": 3,
+          "2": 1
+        },
+        "bySeverity": {
+          "medium": 1,
+          "low": 3
+        },
+        "byReviewVerdict": {
+          "confirmed": 4
+        }
+      }
+    },
+    {
+      "id": "broken-windows",
+      "title": "Broken windows",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 12561352,
+            "completion_tokens": 93885,
+            "total_tokens": 12655237,
+            "cached_tokens": 12304058,
+            "reasoning_tokens": 61516
+          },
+          "error": null,
+          "durationMs": 511257,
+          "costUsd": 0.9769506349508172,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 158,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 257136,
+                "cacheReadTokens": 12304058,
+                "outputTokens": 93885
+              }
+            },
+            "requests": 79,
+            "largestPromptTokens": 260573,
+            "cliCostUsd": 0.9635673600000005,
+            "cliDurationMs": 510583,
+            "apiDurationMs": 505228,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 1
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 9096839,
+            "completion_tokens": 67018,
+            "total_tokens": 9163857,
+            "cached_tokens": 8885622,
+            "reasoning_tokens": 42066
+          },
+          "error": null,
+          "durationMs": 382823,
+          "costUsd": 0.7079017225201787,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 130,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 211087,
+                "cacheReadTokens": 8885622,
+                "outputTokens": 67018
+              }
+            },
+            "requests": 65,
+            "largestPromptTokens": 215355,
+            "cliCostUsd": 0.6978016599999999,
+            "cliDurationMs": 382138,
+            "apiDurationMs": 377267,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 1
+          }
+        }
+      ],
+      "findings": {
+        "total": 14,
+        "byQuoteCheck": {
+          "verified": 14
+        },
+        "bySamplesAgreeing": {
+          "1": 12,
+          "2": 2
+        },
+        "bySeverity": {
+          "low": 10,
+          "high": 2,
+          "medium": 2
+        },
+        "byReviewVerdict": {
+          "confirmed": 13,
+          "partly": 1
+        }
+      }
+    },
+    {
+      "id": "contract-mismatches",
+      "title": "Mismatches across boundaries",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 7263786,
+            "completion_tokens": 48793,
+            "total_tokens": 7312579,
+            "cached_tokens": 7063512,
+            "reasoning_tokens": 25160
+          },
+          "error": null,
+          "durationMs": 297921,
+          "costUsd": 0.5437281621430202,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 116,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 200158,
+                "cacheReadTokens": 7063512,
+                "outputTokens": 48793
+              }
+            },
+            "requests": 58,
+            "largestPromptTokens": 203595,
+            "cliCostUsd": 0.5309387,
+            "cliDurationMs": 297239,
+            "apiDurationMs": 292352,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 17257513,
+            "completion_tokens": 69583,
+            "total_tokens": 17327096,
+            "cached_tokens": 16952438,
+            "reasoning_tokens": 35931
+          },
+          "error": null,
+          "durationMs": 435056,
+          "costUsd": 1.2211634511829952,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 194,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 304881,
+                "cacheReadTokens": 16952438,
+                "outputTokens": 69583
+              }
+            },
+            "requests": 97,
+            "largestPromptTokens": 308722,
+            "cliCostUsd": 1.2073857999999995,
+            "cliDurationMs": 434353,
+            "apiDurationMs": 429623,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 1,
+            "permissionDenials": 0
+          }
+        }
+      ],
+      "findings": {
+        "total": 1,
+        "byQuoteCheck": {
+          "verified": 1
+        },
+        "bySamplesAgreeing": {
+          "1": 1
+        },
+        "bySeverity": {
+          "medium": 1
+        },
+        "byReviewVerdict": {
+          "confirmed": 1
+        }
+      }
+    },
+    {
+      "id": "duplicated-knowledge",
+      "title": "Duplicated rules that have drifted",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 4676180,
+            "completion_tokens": 47910,
+            "total_tokens": 4724090,
+            "cached_tokens": 4536013,
+            "reasoning_tokens": 28283
+          },
+          "error": null,
+          "durationMs": 265261,
+          "costUsd": 0.30565926869628635,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 114,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 140053,
+                "cacheReadTokens": 4536013,
+                "outputTokens": 47910
+              }
+            },
+            "requests": 57,
+            "largestPromptTokens": 143490,
+            "cliCostUsd": 0.30344129,
+            "cliDurationMs": 264534,
+            "apiDurationMs": 258846,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 17344717,
+            "completion_tokens": 83121,
+            "total_tokens": 17427838,
+            "cached_tokens": 17067821,
+            "reasoning_tokens": 45551
+          },
+          "error": null,
+          "durationMs": 500538,
+          "costUsd": 1.2270448724950953,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 204,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 276692,
+                "cacheReadTokens": 17067821,
+                "outputTokens": 83121
+              }
+            },
+            "requests": 102,
+            "largestPromptTokens": 280471,
+            "cliCostUsd": 1.21771703,
+            "cliDurationMs": 499846,
+            "apiDurationMs": 493874,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 1,
+            "permissionDenials": 0
+          }
+        }
+      ],
+      "findings": {
+        "total": 8,
+        "byQuoteCheck": {
+          "verified": 8
+        },
+        "bySamplesAgreeing": {
+          "1": 7,
+          "2": 1
+        },
+        "bySeverity": {
+          "low": 4,
+          "medium": 4
+        },
+        "byReviewVerdict": {
+          "confirmed": 8
+        }
+      }
+    },
+    {
+      "id": "tests-vs-behavior",
+      "title": "Tests versus behavior",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 7129419,
+            "completion_tokens": 58447,
+            "total_tokens": 7187866,
+            "cached_tokens": 6929408,
+            "reasoning_tokens": 32885
+          },
+          "error": null,
+          "durationMs": 348969,
+          "costUsd": 0.5475209316820936,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 126,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 199885,
+                "cacheReadTokens": 6929408,
+                "outputTokens": 58447
+              }
+            },
+            "requests": 63,
+            "largestPromptTokens": 203322,
+            "cliCostUsd": 0.5331695799999999,
+            "cliDurationMs": 348295,
+            "apiDurationMs": 341805,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 3076850,
+            "completion_tokens": 38111,
+            "total_tokens": 3114961,
+            "cached_tokens": 2947525,
+            "reasoning_tokens": 24358
+          },
+          "error": null,
+          "durationMs": 215370,
+          "costUsd": 0.2372007795666022,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 78,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 129247,
+                "cacheReadTokens": 2947525,
+                "outputTokens": 38111
+              }
+            },
+            "requests": 39,
+            "largestPromptTokens": 133060,
+            "cliCostUsd": 0.22165239000000003,
+            "cliDurationMs": 214721,
+            "apiDurationMs": 208819,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        }
+      ],
+      "findings": {
+        "total": 9,
+        "byQuoteCheck": {
+          "verified": 9
+        },
+        "bySamplesAgreeing": {
+          "1": 9
+        },
+        "bySeverity": {
+          "medium": 4,
+          "low": 5
+        },
+        "byReviewVerdict": {
+          "confirmed": 9
+        }
+      }
+    },
+    {
+      "id": "test-level",
+      "title": "Tests written at the wrong level",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 2913553,
+            "completion_tokens": 24151,
+            "total_tokens": 2937704,
+            "cached_tokens": 2765387,
+            "reasoning_tokens": 11160
+          },
+          "error": null,
+          "durationMs": 155117,
+          "costUsd": 0.233968936403055,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 62,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 148104,
+                "cacheReadTokens": 2765387,
+                "outputTokens": 24151
+              }
+            },
+            "requests": 31,
+            "largestPromptTokens": 151541,
+            "cliCostUsd": 0.22929481000000002,
+            "cliDurationMs": 154413,
+            "apiDurationMs": 150102,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 4628977,
+            "completion_tokens": 30059,
+            "total_tokens": 4659036,
+            "cached_tokens": 4455752,
+            "reasoning_tokens": 15935
+          },
+          "error": null,
+          "durationMs": 184645,
+          "costUsd": 0.3625227102978693,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 78,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 173147,
+                "cacheReadTokens": 4455752,
+                "outputTokens": 30059
+              }
+            },
+            "requests": 39,
+            "largestPromptTokens": 177048,
+            "cliCostUsd": 0.35701049999999995,
+            "cliDurationMs": 183904,
+            "apiDurationMs": 178203,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        }
+      ],
+      "findings": {
+        "total": 4,
+        "byQuoteCheck": {
+          "verified": 4
+        },
+        "bySamplesAgreeing": {
+          "1": 3,
+          "2": 1
+        },
+        "bySeverity": {
+          "low": 4
+        },
+        "byReviewVerdict": {
+          "confirmed": 3,
+          "partly": 1
+        }
+      }
+    },
+    {
+      "id": "mutants",
+      "title": "Predicted surviving mutants",
+      "kind": "mutants",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 6414957,
+            "completion_tokens": 79090,
+            "total_tokens": 6494047,
+            "cached_tokens": 6195835,
+            "reasoning_tokens": 60050
+          },
+          "error": null,
+          "durationMs": 404060,
+          "costUsd": 0.6039243953219438,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 92,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 219030,
+                "cacheReadTokens": 6195835,
+                "outputTokens": 79090
+              }
+            },
+            "requests": 46,
+            "largestPromptTokens": 219032,
+            "cliCostUsd": 0.5845361099999999,
+            "cliDurationMs": 403006,
+            "apiDurationMs": 398963,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 1899599,
+            "completion_tokens": 60319,
+            "total_tokens": 1959918,
+            "cached_tokens": 1733761,
+            "reasoning_tokens": 47084
+          },
+          "error": null,
+          "durationMs": 288120,
+          "costUsd": 0.2688294624253276,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 46,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 165792,
+                "cacheReadTokens": 1733761,
+                "outputTokens": 60319
+              }
+            },
+            "requests": 23,
+            "largestPromptTokens": 169698,
+            "cliCostUsd": 0.26021631,
+            "cliDurationMs": 287419,
+            "apiDurationMs": 282709,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        }
+      ],
+      "findings": {
+        "total": 0,
+        "byQuoteCheck": {},
+        "bySamplesAgreeing": {},
+        "bySeverity": {},
+        "byReviewVerdict": {}
+      },
+      "mutants": {
+        "total": 35,
+        "bySamplesAgreeing": {
+          "1": 33,
+          "2": 2
+        }
+      }
+    },
+    {
+      "id": "architecture",
+      "title": "Real structure versus intended structure",
+      "kind": "findings",
+      "samples": [
+        {
+          "index": 0,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 4176791,
+            "completion_tokens": 61019,
+            "total_tokens": 4237810,
+            "cached_tokens": 4036486,
+            "reasoning_tokens": 34484
+          },
+          "error": null,
+          "durationMs": 327389,
+          "costUsd": 0.33262590960920957,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 92,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 140213,
+                "cacheReadTokens": 4036486,
+                "outputTokens": 61019
+              }
+            },
+            "requests": 46,
+            "largestPromptTokens": 143650,
+            "cliCostUsd": 0.33310216000000004,
+            "cliDurationMs": 326592,
+            "apiDurationMs": 320666,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 1,
+            "permissionDenials": 0
+          }
+        },
+        {
+          "index": 1,
+          "finishReason": "completed",
+          "usage": {
+            "prompt_tokens": 2506880,
+            "completion_tokens": 53936,
+            "total_tokens": 2560816,
+            "cached_tokens": 2385560,
+            "reasoning_tokens": 32437
+          },
+          "error": null,
+          "durationMs": 274536,
+          "costUsd": 0.19868387261424558,
+          "agent": {
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 70,
+                "cacheWrite5mTokens": 0,
+                "cacheWrite1hTokens": 121250,
+                "cacheReadTokens": 2385560,
+                "outputTokens": 53936
+              }
+            },
+            "requests": 35,
+            "largestPromptTokens": 125083,
+            "cliCostUsd": 0.20677784000000005,
+            "cliDurationMs": 273817,
+            "apiDurationMs": 268885,
+            "apiRetries": 0,
+            "rateLimitWarnings": 0,
+            "outsidePaths": 0,
+            "refusedOutsidePaths": 0,
+            "ownOutputReads": 0,
+            "permissionDenials": 0
+          }
+        }
+      ],
+      "findings": {
+        "total": 16,
+        "byQuoteCheck": {
+          "verified": 16
+        },
+        "bySamplesAgreeing": {
+          "1": 9,
+          "2": 7
+        },
+        "bySeverity": {
+          "high": 4,
+          "medium": 7,
+          "low": 5
+        },
+        "byReviewVerdict": {
+          "confirmed": 14,
+          "partly": 2
+        }
+      }
+    }
+  ],
+  "mutantOutcomes": {
+    "survived": 35
+  }
+}

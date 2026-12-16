@@ -85,6 +85,23 @@ export function estimateTokens(text: string): number {
 
 const toPosix = (p: string): string => p.split(path.sep).join("/");
 
+export interface GitState {
+  commit: string;
+  /** Whether the working tree differs from that commit, untracked files included. */
+  dirty: boolean;
+}
+
+/** The commit `root` is checked out at, or `null` when it is not inside a git repository. */
+export function gitState(root: string): GitState | null {
+  const git = (args: string[]): string =>
+    execFileSync("git", ["-C", root, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  try {
+    return { commit: git(["rev-parse", "HEAD"]).trim(), dirty: git(["status", "--porcelain"]).trim().length > 0 };
+  } catch {
+    return null;
+  }
+}
+
 /** Lists candidate files, using git when the directory is a repository so .gitignore is respected. */
 async function listFiles(root: string): Promise<string[]> {
   try {

@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { promisify } from "node:util";
-import type { RunResult } from "../src/run.ts";
+import type { Manifest, RunResult } from "../src/run.ts";
 import { startMock } from "./mock-server.ts";
 import { copyFixture, FIXTURE_TEST_COMMAND } from "./helpers.ts";
 
@@ -79,6 +79,13 @@ test("run writes a report, and mutants checks the predictions", async () => {
     );
     assert.equal(mutants?.mutants.length, 1);
     assert.equal(mutants?.mutants[0]?.agreement, 2);
+    assert.equal(result.source, "savant");
+    assert.ok(result.passes.flatMap((p) => p.samples).every((s) => typeof s.durationMs === "number"));
+
+    // The copied fixture is not a git repository, so there is no commit to record.
+    const manifest = JSON.parse(await readFile(path.join(out, "manifest.json"), "utf8")) as Manifest;
+    assert.equal(manifest.git, null);
+    assert.deepEqual(manifest.packOptions, { include: [], exclude: [], maxFileBytes: 512 * 1024, canaries: 0 });
 
     const report = await readFile(path.join(out, "report.md"), "utf8");
     assert.match(report, /Citations verified\. Reported by 2 of 2 samples/);
