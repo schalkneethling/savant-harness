@@ -162,8 +162,9 @@ codebase ──pack──▶ bundle.txt ──┬─▶ pass 1, sample 1 ─┐
 **Mutation predictions.** The `mutants` pass predicts changes that no test
 would catch. The `mutants` command then applies each change, runs your test
 command, and restores the file. "Survived" means the tests still passed, so the
-prediction was right. "Killed" means the tests failed, so it was wrong. The
-result is a prediction accuracy you can compare between models.
+prediction was right and the tests may have a gap. "Killed" means the tests
+failed, so it was wrong. The result is a prediction accuracy you can compare
+between models.
 
 **Recall by position.** `--canaries 5` places five small marker files at even
 intervals through the bundle, each holding a random value. The `canary-recall`
@@ -253,6 +254,9 @@ silent until its one response arrives.
   so `git status` can confirm nothing was left behind.
 - A "killed" mutant can also mean the change was not valid code. The harness
   cannot tell those two cases apart.
+- A "survived" mutant points at a possible gap in the tests, not a proven one.
+  A change that alters no behavior, such as reordering two independent
+  statements, also survives, and the harness does not check for that.
 - A verified citation means the quoted lines exist. It does not mean the
   finding's reasoning is correct.
 
