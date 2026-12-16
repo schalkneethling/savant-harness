@@ -2,8 +2,11 @@
  * Tests the model's mutation predictions by running the real test suite.
  *
  * For each predicted mutant: apply the change, run the tests, restore the
- * file. If the tests still pass the mutant "survived", which confirms a gap in
- * the tests. If they fail the mutant was "killed", so the prediction was wrong.
+ * file. If the tests still pass the mutant "survived": no test caught the
+ * change, so the prediction was right and the tests may have a gap. It is not a
+ * proven gap, because a change that alters no behavior survives too, and
+ * nothing here checks for that. If the tests fail the mutant was "killed":
+ * either the prediction was wrong, or the change broke the code outright.
  */
 import { spawn } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -18,9 +21,9 @@ export interface MutantInput {
 }
 
 export type MutantStatus =
-  /** Tests passed with the change applied: a confirmed gap. */
+  /** Tests passed with the change applied: the prediction was right, and the tests may have a gap. */
   | "survived"
-  /** Tests failed with the change applied: the prediction was wrong. */
+  /** Tests failed with the change applied: the prediction was wrong, or the change broke the code. */
   | "killed"
   /** Tests ran longer than the limit, which usually means the change caused a hang. */
   | "timeout"

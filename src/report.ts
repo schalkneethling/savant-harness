@@ -179,7 +179,7 @@ export function renderMutantReport(mutants: CheckedMutant[], outcomes: MutantOut
     "",
     "| Outcome | Count | Meaning |",
     "|---|---|---|",
-    `| survived | ${count("survived")} | Tests passed with the change applied. The prediction was right and the tests have a gap. |`,
+    `| survived | ${count("survived")} | Tests passed with the change applied. The prediction was right, and the tests may have a gap: a change that alters no behavior also survives. |`,
     `| killed | ${count("killed")} | Tests failed with the change applied. The prediction was wrong, or the change was not valid code. |`,
     `| timeout | ${count("timeout")} | Tests exceeded the time limit. |`,
     `| not-applied | ${count("not-applied")} | The original text was not found, so nothing ran. |`,
